@@ -98,6 +98,17 @@ Two things depend on the floor:
   `@OptIn` from callers. It is subsumed by the 2.4 floor, but it is the reason the floor can never go
   below 2.3. See [instant-api-stability.md](instant-api-stability.md).
 
+## `kotlin` stays on the minor of `kotlin-version`
+
+The compiler that builds the library is pinned (`@pin`) to the 2.4 line while the consumer floor is
+2.4.0. `tapmoc` holds back `languageVersion`, `apiVersion` and the metadata version, but not the klib
+ABI version, which follows the compiler. Built with 2.5.0, the JS and Native klibs declare
+`abi_version=2.5.0`, and a Kotlin 2.4.0 consumer fails with "Incompatible ABI version 2.5.0 in
+library" and an unresolved reference for every declaration. The JVM artifact is unaffected.
+
+Neither `checkKotlinAbi` nor `samples/consumption-probe` catches this: the first compares
+declarations, and the second consumes the library with the same Kotlin version that built it.
+
 ## The TestBalloon plugin is declared in the root build script
 
 `alias(libs.plugins.testballoon) apply false` sits in the root `build.gradle.kts`, not only in
