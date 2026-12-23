@@ -58,6 +58,9 @@ issue: a plugin applied only in a subproject brings its own transitive KGP with
 it, and that KGP — not the catalog — decides which DSL the subproject's build
 script compiles against.
 
+Update (#267): TestBalloon 1.2 supports several KGP versions, so the root
+declaration was no longer needed and has been removed.
+
 ## 2. The DSL moved between 2.2 and 2.4
 
 The shape in the issue is the 2.2 one. On 2.4.10 both properties it uses are
