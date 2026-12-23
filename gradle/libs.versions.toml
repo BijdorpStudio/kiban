@@ -9,13 +9,13 @@ dokka = "2.3.1"
 # @keep this is library java compatibility version
 java-version = "17"
 junit = "4.13.2"
-# @pin to the minor of 'kotlin-version' below: klibs built by 2.5 carry klib ABI 2.5.0, which a
-# Kotlin 2.4 consumer cannot read, whatever apiVersion says. See docs/build-script-notes.md.
-kotlin = "2.4.21"
+# @pin to the minor of 'kotlin-version' below: the compiler's minor sets the klib ABI version, and
+# older compilers cannot read a newer one. See docs/build-script-notes.md.
+kotlin = "2.5.0"
 # @keep this is library kotlin compatibility version
 # The minimum Kotlin version a consumer needs, not what the library is built with. Raising it is a
 # breaking change; see docs/build-script-notes.md and VERSIONING.md.
-kotlin-version = "2.4.0"
+kotlin-version = "2.5.0"
 ktfmt-plugin = "0.29.0"
 maven-publish-plugin = "0.37.0"
 tapmoc-plugin = "0.5.0"

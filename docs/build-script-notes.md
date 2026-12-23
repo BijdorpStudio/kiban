@@ -85,26 +85,29 @@ any target the publishing host cannot build instead of skipping it.
 `kotlin-version` in `gradle/libs.versions.toml` is the minimum Kotlin version a *consumer* needs,
 not merely what the library is built with (that is `kotlin`). Raising it is a breaking change for
 consumers who cannot follow, so after 1.0 it only moves in a major release — see
-[VERSIONING.md](../VERSIONING.md). That is why it moved to 2.4.0 before the freeze rather than after
+[VERSIONING.md](../VERSIONING.md). That is why it moved to 2.5.0 before the freeze rather than after
 it.
 
-Two things depend on the floor:
+It cannot be lower than the minor of `kotlin`, for the reason in the next section. Two more things
+depend on it:
 
 * `@IntroducedAt` / `ExperimentalVersionOverloading` (the `kotlin` package) do not resolve below a
   2.4 `languageVersion`, and they are what lets an optional parameter be added to an already
   published function without breaking binary compatibility.
 * `kotlin.time.Instant` (`CountryCodes.lastUpdateDate`) is only a non-experimental stdlib
   declaration from 2.3, so any floor below that turns a frozen public API into one that demands
-  `@OptIn` from callers. It is subsumed by the 2.4 floor, but it is the reason the floor can never go
+  `@OptIn` from callers. It is subsumed by the current floor, but it is the reason the floor can never go
   below 2.3. See [instant-api-stability.md](instant-api-stability.md).
 
 ## `kotlin` stays on the minor of `kotlin-version`
 
-The compiler that builds the library is pinned (`@pin`) to the 2.4 line while the consumer floor is
-2.4.0. `tapmoc` holds back `languageVersion`, `apiVersion` and the metadata version, but not the klib
-ABI version, which follows the compiler. Built with 2.5.0, the JS and Native klibs declare
-`abi_version=2.5.0`, and a Kotlin 2.4.0 consumer fails with "Incompatible ABI version 2.5.0 in
-library" and an unresolved reference for every declaration. The JVM artifact is unaffected.
+The compiler that builds the library is pinned (`@pin`) to the 2.5 line because the consumer floor is
+2.5.0. `tapmoc` holds back `languageVersion`, `apiVersion` and the metadata version, but not the klib
+ABI version, which follows the compiler. This was measured when the floor was still 2.4.0: built with
+2.5.0, the JS and Native klibs declared `abi_version=2.5.0`, and a Kotlin 2.4.0 consumer failed with
+"Incompatible ABI version 2.5.0 in library" and an unresolved reference for every declaration. The JVM
+artifact was unaffected. So `kotlin` takes patch releases freely, and a new minor means raising
+`kotlin-version` with it.
 
 Neither `checkKotlinAbi` nor `samples/consumption-probe` catches this: the first compares
 declarations, and the second consumes the library with the same Kotlin version that built it.

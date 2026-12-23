@@ -127,7 +127,8 @@ on trust. The version string is the kiban release the parameter appears in, not 
 
 Two caveats worth knowing rather than discovering:
 
-* This is why the Kotlin floor is 2.4.0. Below a 2.4 `languageVersion` neither annotation resolves.
+* This needs a Kotlin floor of at least 2.4. Below a 2.4 `languageVersion` neither annotation
+  resolves.
 * `ExperimentalVersionOverloading` is `@RequiresOptIn(level = ERROR)`, so this is an experimental
   compiler feature carried inside an artifact whose API is frozen. If it changes shape, the fallback
   is the pre-2.4 approach — declare the new arity as a separate overload and keep the old signature
@@ -143,30 +144,34 @@ follow, so it happens **only in a major release**.
 
 | Requirement | Value |
 | --- | --- |
-| Kotlin (consumer compiler and `apiVersion`) | **2.4.0** or newer |
+| Kotlin (consumer compiler and `apiVersion`) | **2.5.0** or newer |
 | Java bytecode / `-Xjdk-release` | **17** |
 | Android `minSdk` | **24** |
 | macOS target | **`macosArm64` only** — no Intel slice since 0.5.0, because Kotlin/Native deprecated `macosX64`. The Intel iOS *simulator* target `iosX64` is not deprecated and is still published; see [Targets](#targets). |
 
 The Kotlin and Java floors are pinned by the `tapmoc` plugin from single entries in
 `gradle/libs.versions.toml` (`kotlin-version`, `java-version`), so they cannot drift by accident
-when the compiler used to *build* the library moves forward — which it does independently, and
-which is not itself a breaking change.
+when the compiler used to *build* the library moves forward. That compiler takes patch releases
+freely, but moving it to a new Kotlin minor raises the floor and so is itself a breaking change.
 
-The Kotlin floor is load-bearing rather than incidental, and two separate things hold it up:
+The Kotlin floor is load-bearing rather than incidental, and three separate things hold it up:
 
+* The compiler that builds the library stamps its own minor as the ABI version of the Native, JS and
+  Wasm klibs, and an older compiler cannot read a newer one. Building with 2.5 is what makes the
+  floor 2.5.0. See
+  [docs/build-script-notes.md](docs/build-script-notes.md#kotlin-stays-on-the-minor-of-kotlin-version).
 * `@IntroducedAt` and `ExperimentalVersionOverloading` do not resolve below a 2.4 `languageVersion`,
   and they are what makes an optional parameter addable to a published function without a break —
   see [Adding a parameter to a published function](#adding-a-parameter-to-a-published-function).
 * `CountryCodes.lastUpdateDate` returns `kotlin.time.Instant`, which the standard library only makes
-  non-experimental from 2.3. That is subsumed by the 2.4 floor, but it is why the floor can never go
+  non-experimental from 2.3. That is subsumed by the current floor, but it is why the floor can never go
   *below* 2.3 — a lower one turns a frozen public API into one that demands
   `@OptIn(kotlin.time.ExperimentalTime::class)` from callers. See
   [docs/instant-api-stability.md](docs/instant-api-stability.md).
 
-The floor moved from 2.3.0 to 2.4.0 deliberately before the freeze rather than after it: pre-1.0 the
-break costs a minor, and from 1.0 the rule above would make the same move cost a major and strand
-the 1.x line without `@IntroducedAt` for its whole life.
+The floor moved from 2.3.0 to 2.5.0 deliberately before the freeze rather than after it: pre-1.0 the
+break costs a minor, and from 1.0 the rule above would make the same move cost a major. It also means
+the whole 1.x line is built with Kotlin 2.5.
 
 ## Targets
 
