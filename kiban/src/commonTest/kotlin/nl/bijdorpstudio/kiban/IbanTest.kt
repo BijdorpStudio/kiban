@@ -253,7 +253,7 @@ val IbanTest by testSuite {
                 prop(IbanParseException.Malformed::kind)
                     .isInstanceOf<IbanParseException.Malformed.Kind.InvalidCharacter>()
                 hasMessage(
-                    "Invalid character '_' at index 4 in ${VALID_IBAN.replaceRange(4, 4, "_")}"
+                    "Invalid character '_' at index 4 in ${VALID_IBAN.replaceRange(4, 4, "_")}",
                 )
             }
     }
@@ -501,8 +501,8 @@ val IbanTest by testSuite {
             .prop(IbanParseException.Malformed::kind)
             .isEqualTo(
                 IbanParseException.Malformed.Kind.InvalidStructure(
-                    "Country code should be length 2 but was potato"
-                )
+                    "Country code should be length 2 but was potato",
+                ),
             )
     }
 

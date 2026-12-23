@@ -296,7 +296,7 @@ public class Iban private constructor(internal val value: String) : Comparable<I
             if (!first.isAsciiLetter() || !second.isAsciiLetter()) return false
             if (!first.isAsciiLowerCase() && !second.isAsciiLowerCase()) return false
             return CountryCodes.ibanLength(
-                charArrayOf(first.uppercaseAscii(), second.uppercaseAscii()).concatToString()
+                charArrayOf(first.uppercaseAscii(), second.uppercaseAscii()).concatToString(),
             ) != null
         }
 

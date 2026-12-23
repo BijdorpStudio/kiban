@@ -32,7 +32,7 @@ fun main() {
                 println("unknown country: ${failure.countryCode}")
             is IbanParseException.WrongLength ->
                 println(
-                    "wrong length: expected ${failure.expectedLength}, got ${failure.actualLength}"
+                    "wrong length: expected ${failure.expectedLength}, got ${failure.actualLength}",
                 )
             is IbanParseException.WrongChecksum -> println("wrong checksum")
             is IbanParseException.Malformed -> println("malformed: ${failure.kind}")
@@ -81,7 +81,7 @@ fun main() {
     // Modulo97 API can calculate check digits, also for non-iban inputs.
     // It does assume/require that the check digits are on indices 2 and 3.
     println(
-        "calculateCheckDigits(GB, ...): ${Modulo97.calculateCheckDigits("GB", "NWBK60161331926819")}"
+        "calculateCheckDigits(GB, ...): ${Modulo97.calculateCheckDigits("GB", "NWBK60161331926819")}",
     ) // 29
     println("calculateCheckDigits(XX, X): ${Modulo97.calculateCheckDigits("XX", "X")}") // 72
 
