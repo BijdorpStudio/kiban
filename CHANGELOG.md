@@ -4,9 +4,9 @@
 
 **Breaking changes**
 
-* The minimum Kotlin version for consumers is now **2.4.0**, up from 2.3.0 (#180). Consumers who
-  cannot move their compiler cannot take this release. The floor buys `@IntroducedAt`, whose rule is
-  written down in [VERSIONING.md](VERSIONING.md).
+* The minimum Kotlin version for consumers is now **2.5.0**, up from 2.3.0 (#180, #261).
+  Consumers who cannot move their compiler cannot take this release. The reasons are in
+  [VERSIONING.md](VERSIONING.md#consumer-requirements).
 
 * `IbanParseException.Malformed.Kind` is a sealed hierarchy instead of an enum, so three kinds carry
   typed data (`InvalidCharacter(character, index)`) and `EMPTY` becomes `Kind.Empty` (#148). Rename

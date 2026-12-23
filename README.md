@@ -78,7 +78,7 @@ it — withdrawing it again would not be.
 
 | | Requirement |
 | --- | --- |
-| Kotlin | **2.4.0 or newer**, for both the consumer's compiler and its `apiVersion` |
+| Kotlin | **2.5.0 or newer**, for both the consumer's compiler and its `apiVersion` |
 | Java | bytecode level **17**, so a JDK 17 or newer runtime |
 | Android | `minSdk` **24** |
 | macOS | **Apple silicon only** — the macOS artifact and the macOS slice of the `Kiban` XCFramework have been `macosArm64` since 0.5.0, because Kotlin/Native deprecated `macosX64`. An Intel Mac building for the iOS simulator is unaffected: `iosX64` is still published |

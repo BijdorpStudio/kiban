@@ -43,7 +43,7 @@ public object Modulo97 {
     public fun checksum(input: CharSequence): Int {
         if (!atLeastFiveNonSpaceCharacters(input)) {
             throw IllegalArgumentException(
-                "The input must be non-null and contain at least five non-space characters: $input"
+                "The input must be non-null and contain at least five non-space characters: $input",
             )
         }
         // Using the algorithm from
@@ -65,7 +65,7 @@ public object Modulo97 {
     public fun calculateCheckDigits(input: CharSequence): Int {
         if (input.length < 5 || input[2] != '0' || input[3] != '0') {
             throw IllegalArgumentException(
-                "The input must be non-null, have a minimum length of five characters, and the characters at indices 2 and 3 must be '0'. Was $input"
+                "The input must be non-null, have a minimum length of five characters, and the characters at indices 2 and 3 must be '0'. Was $input",
             )
         }
         return 98 - checksum(input)
@@ -86,7 +86,7 @@ public object Modulo97 {
         }
         if (countryCode.contains(' ')) {
             throw IllegalArgumentException(
-                "Country code contains space character (0x20): $countryCode"
+                "Country code contains space character (0x20): $countryCode",
             )
         }
         val sb = StringBuilder(countryCode).append("00").append(bban)
@@ -133,7 +133,7 @@ public object Modulo97 {
 
                     else ->
                         throw IllegalArgumentException(
-                            "Invalid character '$c'. in ${src.subSequence(srcPos, srcLen)}"
+                            "Invalid character '$c'. in ${src.subSequence(srcPos, srcLen)}",
                         )
                 }
         }

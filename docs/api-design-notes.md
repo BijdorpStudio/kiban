@@ -104,7 +104,7 @@ and renders as `yyyy-mm-ddT00:00:00Z`. Read the date off it, not the time of day
 local calendar date off it in a non-UTC zone.
 
 `Instant` is safe to depend on here: it is a stable, non-experimental standard library type from
-Kotlin 2.3 onwards, and this library's minimum supported Kotlin version is 2.4. See
+Kotlin 2.3 onwards, and this library's minimum supported Kotlin version is 2.5. See
 [instant-api-stability.md](instant-api-stability.md) for the analysis behind freezing it
 into the API.
 
