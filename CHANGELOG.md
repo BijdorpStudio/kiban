@@ -55,6 +55,10 @@
 
 **Additions**
 
+* Ignoring a result from the library, such as `Iban.parse(input)` on a line of its own, is now a
+  compiler warning in Kotlin code (#262). To validate, use `input.isValidIban()`; to ignore the
+  result on purpose, write `val _ = Iban.parse(input)`. Builds with `-Werror` will fail on it.
+
 * Added `Iban.parse(input)`, a named alias for `Iban(input)`, and made it and `Iban.compose(...)`
   `@JvmStatic` (#139). Java and Swift callers can call them on `Iban` directly instead of going
   through `Iban.Companion.invoke`. Kotlin callers should keep using `Iban(input)`.

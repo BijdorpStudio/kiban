@@ -1,6 +1,8 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
@@ -71,6 +73,13 @@ kotlin {
 
     // Nothing may reach the frozen API surface by omission; production source sets only.
     explicitApi()
+
+    // Makes a consumer who ignores the result of, say, 'Iban.parse' get a compiler warning. Off for
+    // tests, which ignore results on purpose. See docs/build-script-notes.md.
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+    @OptIn(ExperimentalKotlinGradlePluginApi::class)
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 
     jvm()
     android {

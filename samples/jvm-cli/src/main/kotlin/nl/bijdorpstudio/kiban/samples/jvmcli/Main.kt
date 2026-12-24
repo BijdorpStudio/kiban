@@ -25,7 +25,7 @@ fun main() {
 
     // Failures carry a typed reason, so you never have to match on messages.
     try {
-        Iban("not an iban")
+        println("parsed: ${Iban("not an iban")}")
     } catch (failure: IbanParseException) {
         when (failure) {
             is IbanParseException.UnknownCountryCode ->
