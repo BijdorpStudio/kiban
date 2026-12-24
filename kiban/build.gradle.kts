@@ -1,7 +1,6 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 
@@ -99,7 +98,7 @@ kotlin {
     linuxArm64()
     mingwX64()
     js { nodejs() }
-    @OptIn(ExperimentalWasmDsl::class) wasmJs { nodejs() }
+    wasmJs { nodejs() }
 
     sourceSets {
         commonTest.dependencies {

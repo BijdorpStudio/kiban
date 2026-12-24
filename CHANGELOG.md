@@ -138,6 +138,10 @@
 
 **Infrastructure**
 
+* Dropped workarounds that Kotlin 2.5 and TestBalloon 1.2 made unnecessary: the opt-in for the
+  `wasmJs` target, now that Kotlin/Wasm is stable (#265), and the TestBalloon declaration in the
+  root build script (#267). The published API is unchanged.
+
 * GitHub's dependency graph now carries the resolved Gradle dependency tree, submitted from `main`
   by `dependency-submission.yml` (#224), so Dependabot alerts reach transitive dependencies and not
   only the versions the catalog declares. See

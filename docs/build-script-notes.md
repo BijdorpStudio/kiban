@@ -91,9 +91,8 @@ it.
 It cannot be lower than the minor of `kotlin`, for the reason in the next section. Two more things
 depend on it:
 
-* `@IntroducedAt` / `ExperimentalVersionOverloading` (the `kotlin` package) do not resolve below a
-  2.4 `languageVersion`, and they are what lets an optional parameter be added to an already
-  published function without breaking binary compatibility.
+* `@IntroducedAt` is only stable from Kotlin 2.5, and it is what lets an optional parameter be added
+  to an already published function without breaking binary compatibility.
 * `kotlin.time.Instant` (`CountryCodes.lastUpdateDate`) is only a non-experimental stdlib
   declaration from 2.3, so any floor below that turns a frozen public API into one that demands
   `@OptIn` from callers. It is subsumed by the current floor, but it is the reason the floor can never go
@@ -112,21 +111,12 @@ artifact was unaffected. So `kotlin` takes patch releases freely, and a new mino
 Neither `checkKotlinAbi` nor `samples/consumption-probe` catches this: the first compares
 declarations, and the second consumes the library with the same Kotlin version that built it.
 
-## The TestBalloon plugin is declared in the root build script
-
-`alias(libs.plugins.testballoon) apply false` sits in the root `build.gradle.kts`, not only in
-`:kiban` where the plugin is actually applied, so that its transitive Kotlin Gradle plugin loses the
-version conflict against the one this build pins. TestBalloon 1.1.0 brings `kotlin-gradle-plugin`
-2.2.0 with it; applied only in the subproject, that 2.2.0 is the sole KGP on the subproject's own
-script classpath and shadows the pinned version — which is what made `kotlin { abiValidation { } }`
-an unresolved reference. See
-[builtin-abi-validation.md](builtin-abi-validation.md) for how that was diagnosed.
-
 ## `testballoon`
 
-Test-only. The 1.1.0 line is the first unified release: one artifact set auto-adapting to the Kotlin
-compiler in use (2.2.0+), instead of 1.0.x's per-Kotlin-version variants, which would have made
-every Kotlin bump a coupled TestBalloon bump. See
+Test-only. Since 1.1.0 one artifact set adapts to the Kotlin compiler in use, instead of 1.0.x's
+per-Kotlin-version variants, which would have made every Kotlin bump a coupled TestBalloon bump.
+Since 1.2.0 its Gradle plugin also supports several Kotlin Gradle plugin versions, so it no longer
+has to be declared in the root build script. See
 [testballoon-evaluation.md](testballoon-evaluation.md).
 
 Keep it on a stable release: the verification suite it gates is what gates `publish.yml`, so a

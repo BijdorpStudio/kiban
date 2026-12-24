@@ -110,30 +110,21 @@ breaks consumers, which is why it has a rule of its own.
 Annotate the new parameter with the kiban version that introduced it:
 
 ``` kotlin
-@OptIn(ExperimentalVersionOverloading::class)
 public fun example(input: String, @IntroducedAt("1.1") pretty: Boolean = false): String
 ```
 
-The compiler then emits the older signature as a hidden overload, so binaries built against `1.0`
+The compiler then also emits the older signature, so binaries built against `1.0`
 keep linking. Both shapes show up in the dumps —
 
 ```
-public static final synthetic fun example (Ljava/lang/String;)Ljava/lang/String;
+public static final fun example (Ljava/lang/String;)Ljava/lang/String;
 public static final fun example (Ljava/lang/String;Z)Ljava/lang/String;
 ```
 
 — which means the compatibility shim is reviewed like any other API change rather than being taken
 on trust. The version string is the kiban release the parameter appears in, not a Kotlin version.
 
-Two caveats worth knowing rather than discovering:
-
-* This needs a Kotlin floor of at least 2.4. Below a 2.4 `languageVersion` neither annotation
-  resolves.
-* `ExperimentalVersionOverloading` is `@RequiresOptIn(level = ERROR)`, so this is an experimental
-  compiler feature carried inside an artifact whose API is frozen. If it changes shape, the fallback
-  is the pre-2.4 approach — declare the new arity as a separate overload and keep the old signature
-  as a `@Deprecated(level = DeprecationLevel.HIDDEN)` one — which is what the annotation automates,
-  not something it makes newly possible.
+`@IntroducedAt` is stable since Kotlin 2.5, which is the floor, so it needs no opt-in.
 
 Adding an optional parameter this way is additive, so it ships in a minor release.
 
@@ -160,9 +151,8 @@ The Kotlin floor is load-bearing rather than incidental, and three separate thin
   Wasm klibs, and an older compiler cannot read a newer one. Building with 2.5 is what makes the
   floor 2.5.0. See
   [docs/build-script-notes.md](docs/build-script-notes.md#kotlin-stays-on-the-minor-of-kotlin-version).
-* `@IntroducedAt` and `ExperimentalVersionOverloading` do not resolve below a 2.4 `languageVersion`,
-  and they are what makes an optional parameter addable to a published function without a break —
-  see [Adding a parameter to a published function](#adding-a-parameter-to-a-published-function).
+* `@IntroducedAt` is only stable from Kotlin 2.5, and it is what makes an optional parameter addable
+  to a published function without a break — see [Adding a parameter to a published function](#adding-a-parameter-to-a-published-function).
 * `CountryCodes.lastUpdateDate` returns `kotlin.time.Instant`, which the standard library only makes
   non-experimental from 2.3. That is subsumed by the current floor, but it is why the floor can never go
   *below* 2.3 — a lower one turns a frozen public API into one that demands
