@@ -119,7 +119,7 @@ val isValid: Boolean = "NL91ABNA0417164300".isValidIban() // true
 
 // Failures carry a typed reason, so you never have to match on messages.
 try {
-    Iban(input)
+    process(Iban(input))
 } catch (failure: IbanParseException) {
     when (failure) {
         is IbanParseException.UnknownCountryCode -> reportUnknown(failure.countryCode)
@@ -150,7 +150,7 @@ val candidate = "GB29 NWBK 6016 1331 9268 19"
 val valid = Modulo97.verifyCheckDigits(candidate) // true
 
 // Compose the IBAN for a country and BBAN; also throws on invalid input.
-Iban.compose("BI", "10000100010000332045181") // BI4210000100010000332045181
+val composed = Iban.compose("BI", "10000100010000332045181") // BI4210000100010000332045181
 
 // You can query whether an IBAN is of a SEPA-participating country
 val isSepa = Iban(candidate).isSepa // true
@@ -164,8 +164,8 @@ val checkDigits = Modulo97.calculateCheckDigits(builder) // 28
 
 // Modulo97 API can calculate check digits, also for non-iban inputs.
 // It does assume/require that the check digits are on indices 2 and 3.
-Modulo97.calculateCheckDigits("GB", "NWBK60161331926819") // 29
-Modulo97.calculateCheckDigits("XX", "X") // 72
+val gbDigits = Modulo97.calculateCheckDigits("GB", "NWBK60161331926819") // 29
+val xxDigits = Modulo97.calculateCheckDigits("XX", "X") // 72
 
 // Get the expected IBAN length for a country code:
 val expectedLength: Int? = CountryCodes.ibanLength("DK") // 18

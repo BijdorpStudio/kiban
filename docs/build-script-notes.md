@@ -111,6 +111,22 @@ artifact was unaffected. So `kotlin` takes patch releases freely, and a new mino
 Neither `checkKotlinAbi` nor `samples/consumption-probe` catches this: the first compares
 declarations, and the second consumes the library with the same Kotlin version that built it.
 
+## The unused return value checker runs in full mode
+
+`returnValueCheckerMode = Full` does two things: it checks the library's own sources, and it marks
+the published API as "result must be used". Kotlin 2.5 checks for that by default, so a consumer who
+ignores the result of `Iban.parse`, `isValidIban` or `pretty` gets a warning without configuring
+anything (#262). Measured with a separate consumer build on the JVM, JS and Native.
+
+No function is marked `@IgnorableReturnValue`, because none has a side effect: a call whose result is
+ignored either does nothing or only throws. Code that calls `Iban.parse` just for the exception can
+use `isValidIban`, or write `val _ = Iban.parse(input)`.
+
+The checker is off for tests, where an assertion on a thrown exception ignores the result by design.
+
+The marker does not show up in the API dumps, so `checkKotlinAbi` will not notice if this setting is
+removed.
+
 ## `testballoon`
 
 Test-only. Since 1.1.0 one artifact set adapts to the Kotlin compiler in use, instead of 1.0.x's

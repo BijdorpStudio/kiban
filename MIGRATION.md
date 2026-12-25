@@ -86,7 +86,7 @@ Catching `IllegalArgumentException` and reading `message` is not necessary. Fail
 
 ``` kotlin
 try {
-    Iban(input)
+    process(Iban(input))
 } catch (failure: IbanParseException) {
     when (failure) {
         is IbanParseException.UnknownCountryCode -> failure.countryCode
