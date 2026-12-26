@@ -6,6 +6,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -115,6 +116,16 @@ kotlin {
     mingwX64()
     js { nodejs() }
     wasmJs { nodejs() }
+
+    // Published for apps that export kiban to Swift themselves, who get 'import Kiban'. Changing
+    // either value breaks their Swift code. See docs/build-script-notes.md.
+    export {
+        @OptIn(ExperimentalSwiftExportDsl::class)
+        swift {
+            moduleName = "Kiban"
+            rootPackage = "nl.bijdorpstudio.kiban"
+        }
+    }
 
     // Called explicitly because the 'dependsOn' edges below would otherwise switch it off.
     applyDefaultHierarchyTemplate()

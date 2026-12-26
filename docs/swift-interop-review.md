@@ -276,8 +276,9 @@ the JVM and Android.
 
 - Keep publishing the Objective-C framework.
 - Whether to also publish the Swift package is open: #277.
-- A Kotlin Multiplatform app that exports kiban to Swift itself currently gets a module named
-  `NlBijdorpstudioKibanKiban`. Publishing kiban's own Swift naming fixes that: #276.
+- A Kotlin Multiplatform app that exports kiban to Swift itself got a module named
+  `NlBijdorpstudioKibanKiban` at the time of this run. kiban has since published its own Swift naming,
+  so such an app gets `import Kiban` (#276).
 
 The probe lives on the
 [`claude/swift-export-probe`](https://github.com/BijdorpStudio/kiban/tree/claude/swift-export-probe)
