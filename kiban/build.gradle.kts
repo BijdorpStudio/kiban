@@ -5,6 +5,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+import org.jetbrains.kotlin.gradle.swiftexport.ExperimentalSwiftExportDsl
 
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
@@ -108,6 +109,17 @@ kotlin {
     mingwX64()
     js { nodejs() }
     wasmJs { nodejs() }
+
+    export {
+        @OptIn(ExperimentalSwiftExportDsl::class)
+        swift {
+            moduleName = "Kiban"
+            rootPackage = "nl.bijdorpstudio.kiban"
+            swiftPackageIntegration {
+                outputDirectory.set(layout.buildDirectory.dir("SwiftPackage"))
+            }
+        }
+    }
 
     sourceSets {
         commonTest.dependencies {

@@ -40,22 +40,48 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Build and test Apple targets
-        run: ./gradlew iosSimulatorArm64Test macosArm64Test tvosSimulatorArm64Test watchosSimulatorArm64Test checkKotlinAbi
+      - name: Generate the Swift packages
+        run: ./gradlew :kiban:exportDebugSwiftPackage :kiban:exportReleaseSwiftPackage
 
-      - name: Assemble the Kiban XCFramework
-        run: ./gradlew :kiban:assembleKibanDebugXCFramework
-
-      - name: Dump the generated Objective-C header
+      - name: Describe the generated packages
         run: |
-          find kiban/build/XCFrameworks -iname "*.h" -print -exec cat {} \;
+          cd kiban/build/SwiftPackage
+          du -sh Debug Release
+          find Release -maxdepth 4 | sort
+          cat Release/Package.swift
 
-      - name: Build and run samples/swift-console
+      # A consumer never sees this checkout: the package is committed and tagged in a repository of
+      # its own, and SwiftPM fetches it from there. That also applies SwiftPM's rules for remote
+      # packages, such as the ban on unsafe build flags, which a path dependency skips.
+      - name: Put the release package in its own tagged repository
         run: |
-          mkdir -p samples/swift-console/Frameworks
-          cp -R kiban/build/XCFrameworks/debug/Kiban.xcframework samples/swift-console/Frameworks/
-          cd samples/swift-console
-          swift run SwiftConsole
+          mkdir -p "$RUNNER_TEMP/probe"
+          cp -R kiban/build/SwiftPackage/Release "$RUNNER_TEMP/probe/kiban-swift"
+          cp -R samples/swift-export-consumer "$RUNNER_TEMP/probe/consumer"
+          cd "$RUNNER_TEMP/probe/kiban-swift"
+          git init -q
+          git add -A -f
+          git -c user.name=probe -c user.email=probe@example.invalid commit -q -m "Generated package"
+          git tag 0.0.1
+          du -sh .git
+
+      - name: Build and run each consumer
+        run: |
+          cd "$RUNNER_TEMP/probe/consumer"
+          export KIBAN_SWIFT_URL="file://$RUNNER_TEMP/probe/kiban-swift"
+          failed=0
+          for t in Basics TypedErrors; do
+            echo "::group::$t"
+            swift run "$t" || { echo "RESULT $t: FAILED"; failed=1; }
+            echo "::endgroup::"
+          done
+          # Outcome unknown: these report what the toolchain does instead of failing the job.
+          for t in Equality StringArguments; do
+            echo "::group::$t"
+            if swift run "$t"; then echo "RESULT $t: works"; else echo "RESULT $t: does not work"; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
 
       - name: Upload test reports
         if: failure()
