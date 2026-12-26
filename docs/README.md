@@ -34,9 +34,9 @@ reasoning that source, build and workflow comments point to rather than carry. (
 
 * [swift-interop-review.md](swift-interop-review.md) — how kiban's API surfaces through
   Kotlin/Native's Objective-C interop and through Swift Export, checked against real compiled and
-  executed Swift. Recommends adding a small Swift-friendly companion surface before 1.0, because
-  the Objective-C path makes a `Result<Iban>` failure unrecoverable from Swift and Swift Export is
-  both Alpha and unable to serve published-binary consumers. (#9)
+  executed Swift. Both now give Swift typed errors. The Objective-C framework stays the published
+  artifact; Swift Export works as of Kotlin 2.5, but is Beta and rejects a Swift `String` for
+  `CharSequence` parameters. (#9, #264)
 * [iban-value-class-evaluation.md](iban-value-class-evaluation.md) — whether `Iban`, whose only
   stored state is one validated `String`, should become a `@JvmInline value class` before the API
   freeze. Decision: no, keep it a regular `class`. (#98)

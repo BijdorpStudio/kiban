@@ -1,5 +1,12 @@
 # #9 review: is kiban's API good from Swift?
 
+> **Current answer (Kotlin 2.5.0, 2026-12-26).** Both paths now give Swift typed errors. The
+> Objective-C framework stays kiban's published Swift artifact. Swift Export works, reads better and
+> no longer needs kiban's sources, but it is Beta, needs recent OS versions and rejects a Swift
+> `String` for every `CharSequence` parameter. See the
+> [Kotlin 2.5 follow-up](#kotlin-25-follow-up-swift-export-works-2026-12-26). The sections before it
+> are the original review and its earlier follow-ups, kept as they were written.
+
 This is the recommendation #9 asked for: evaluate both Swift-facing interop paths for real —
 Objective-C interop (today's default) and Swift Export (JetBrains' newer, direct Kotlin→Swift
 path) — and decide whether kiban's `Result`-returning API is acceptable from Swift as-is, or
@@ -209,7 +216,67 @@ generated header is the evidence to add it on.
 
 `samples/swift-console` now also carries a probe for the question left open above: whether
 `error.userInfo["KotlinException"]` downcasts to the real `IbanParseException` subtype, or only
-yields a description string. It prints the outcome either way rather than asserting one, so a
-`workflow_dispatch` run of `ios-interop-verify.yml` answers it in the job log. **The answer is not
-recorded here yet** — no macOS/Xcode host was available when the probe was written, so it is
-written but unrun. Record it here once that run happens.
+yields a description string.
+
+**It downcasts.** The `swift-console` job in `gradle.yml` runs that sample on every pull request, and
+with Kotlin 2.5.0 it prints:
+
+```
+downcast to IbanParseException: succeeded
+typed access: WrongChecksum
+```
+
+So a Swift caller of the Objective-C framework can `switch` over the `IbanParseException` subtypes and
+read their properties. That settles the "I do care why it failed" gap the original recommendation was
+about, without a companion surface.
+
+## Kotlin 2.5 follow-up: Swift Export works (2026-12-26)
+
+#264 repeated the Swift Export experiment with Kotlin 2.5.0, where it is Beta, on Xcode 26.6 and
+Swift 6.3.3 ([run](https://github.com/BijdorpStudio/kiban/actions/runs/51927420349)). Neither reason
+for rejecting it above still holds:
+
+- **The compiler crash is gone.** Every Apple target kiban has generates and compiles, `iosX64`
+  included.
+- **It can reach consumers without kiban's sources.** `exportReleaseSwiftPackage` generates a Swift
+  package. The run committed it to a git repository of its own and tagged it; a separate Swift
+  program fetched it from there, built and ran.
+
+### What Swift sees
+
+- `"…".toIban()`, `toIbanOrNull()` and `isValidIban()` are real `String` extensions, not static
+  methods on `IbanKt`.
+- `toIban()` is a throwing function, and `catch let error as IbanParseException` works. `sealedType()`
+  returns a Swift enum, so a `switch` over the subtypes, or over `Malformed.kind`, is exhaustive
+  without a `default`.
+- `==`, `<` and use in a `Set` work on `Iban`, and printing it gives the formatted value.
+
+### What doesn't work
+
+A Swift `String` is not accepted where Kotlin declares a `CharSequence`:
+
+```
+error: argument type 'String' does not conform to expected type 'kotlin.CharSequence'
+```
+
+That makes `Iban.parse`, `Iban.compose`, the `CountryCodes` lookups and `Modulo97` impractical to call
+from Swift. Parsing has `toIban()` instead; the others have no alternative. The Objective-C framework
+does not have this problem. #275 tracks the decision.
+
+### Limits of the generated package
+
+- It needs at least iOS 18, tvOS 18, macOS 15 or watchOS 11.
+- Only Swift can call it, and an app target must not link both it and the Objective-C framework,
+  because that embeds two Kotlin runtimes.
+- The release package is 29 MB on disk.
+
+### Outcome
+
+- Keep publishing the Objective-C framework.
+- Whether to also publish the Swift package is open: #277.
+- A Kotlin Multiplatform app that exports kiban to Swift itself currently gets a module named
+  `NlBijdorpstudioKibanKiban`. Publishing kiban's own Swift naming fixes that: #276.
+
+The probe lives on the
+[`claude/swift-export-probe`](https://github.com/BijdorpStudio/kiban/tree/claude/swift-export-probe)
+branch and is not meant to be merged.
