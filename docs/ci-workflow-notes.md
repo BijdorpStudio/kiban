@@ -331,9 +331,9 @@ workflow's job — `gradle.yml`'s `swift-console` matrix entry does that on ever
 request, where a regression can still be caught before a release. It is repeated here so an
 on-demand run answers an interop question against the same artifact a consumer gets, with the header
 dump above it. The interop research probes (`Result<Iban>` erasure, the `IbanParseException`
-hierarchy, undeclared-throw behaviour) and the Swift Export experiment live on the
-`swift-export-playground` branch, with their findings recorded in
-[swift-interop-review.md](swift-interop-review.md).
+hierarchy, undeclared-throw behaviour) and the first Swift Export experiment live on the
+`swift-export-playground` branch, and the Kotlin 2.5 one on `claude/swift-export-probe`, with their
+findings recorded in [swift-interop-review.md](swift-interop-review.md).
 
 ## `scorecard.yml` — OpenSSF Scorecard
 
