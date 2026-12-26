@@ -169,8 +169,8 @@ workaround to remove from your code, since the call simply failed before.
 
 ## Modulo97
 
-Unchanged, and still throwing. `Modulo97.checksum`, `calculateCheckDigits`, and `verifyCheckDigits` all take
-`CharSequence` and raise `IllegalArgumentException` on malformed input, because their inputs come from the
+Still throwing. `Modulo97.checksum`, `calculateCheckDigits`, and `verifyCheckDigits` all take `String` (on the
+JVM and Android, importable extension overloads take any `CharSequence`) and raise `IllegalArgumentException` on malformed input, because their inputs come from the
 programmer rather than from an end user.
 
 ## Things that were never ported

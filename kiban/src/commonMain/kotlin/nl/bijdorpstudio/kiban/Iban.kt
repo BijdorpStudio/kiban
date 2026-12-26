@@ -119,9 +119,8 @@ public class Iban private constructor(internal val value: String) : Comparable<I
          * anywhere, tabs and non-breaking spaces included. Trim before parsing if your input layer
          * can produce them.
          *
-         * The input is a [CharSequence], so a `StringBuilder` or an Android `Editable` parses
-         * without an intermediate copy; [String.toIban] is the equivalent sugar for the [String]
-         * that most call sites hold.
+         * [String.toIban] is equivalent sugar. On the JVM and Android an extension overload takes
+         * any [CharSequence]; elsewhere, convert with `toString()`.
          *
          * @param input the input, which can be either plain ("CC11ABCD123...") or formatted with
          *   (ASCII 0x20) space characters ("CC11 ABCD 123. ..").
@@ -129,7 +128,7 @@ public class Iban private constructor(internal val value: String) : Comparable<I
          * @throws IbanParseException describing why the input was rejected.
          */
         @Throws(IbanParseException::class)
-        public operator fun invoke(input: CharSequence): Iban =
+        public operator fun invoke(input: String): Iban =
             when (val rejection = validate(input)) {
                 null -> Iban(toPlain(input))
                 else -> throw rejection.toException()
@@ -148,7 +147,7 @@ public class Iban private constructor(internal val value: String) : Comparable<I
          */
         @Throws(IbanParseException::class)
         @JvmStatic
-        public fun parse(input: CharSequence): Iban = invoke(input)
+        public fun parse(input: String): Iban = invoke(input)
 
         /**
          * The length of the technically shortest possible IBAN: a two-character country code, two
@@ -249,7 +248,7 @@ public class Iban private constructor(internal val value: String) : Comparable<I
          */
         @Throws(IbanParseException::class)
         @JvmStatic
-        public fun compose(countryCode: CharSequence, bban: CharSequence): Iban {
+        public fun compose(countryCode: String, bban: String): Iban {
             val sb =
                 StringBuilder(CountryCodes.longestIbanLength)
                     .append(countryCode)
@@ -267,7 +266,7 @@ public class Iban private constructor(internal val value: String) : Comparable<I
                     )
                 }
             sb.setRange(2, 4, checkDigits.toString().padStart(2, '0'))
-            return invoke(sb)
+            return invoke(sb.toString())
         }
 
         /**
@@ -339,14 +338,8 @@ public class Iban private constructor(internal val value: String) : Comparable<I
 /**
  * Parses the given string into an IBAN object and confirms the check digits.
  *
- * The receiver is deliberately [String] and not [CharSequence], even though [Iban.invoke],
- * [Iban.compose], [Modulo97] and [CountryCodes] all accept any [CharSequence]. The asymmetry is the
- * decision, not an oversight; see docs/api-design-notes.md.
- *
- * Callers holding something else — a `StringBuilder`, an Android `Editable`, a slice of a larger
- * buffer — are not shut out: [Iban.invoke] and [Iban.parse] take a [CharSequence] directly and
- * parse identically. The exception-free pair has no [CharSequence] counterpart, so
- * `builder.toString().toIbanOrNull()` is the way there.
+ * There is no [CharSequence] counterpart on any platform: a caller holding a `StringBuilder` or an
+ * Android `Editable` converts it with `toString()`. See docs/api-design-notes.md.
  *
  * @return the parsed and validated IBAN object.
  * @throws IbanParseException describing why the input was rejected.
@@ -365,9 +358,6 @@ public fun String.toIban(): Iban =
  * Parses the given string into an IBAN object and confirms the check digits, discarding the failure
  * detail.
  *
- * The receiver is [String] rather than [CharSequence] by the same deliberate choice as [toIban],
- * documented there.
- *
  * @return the parsed and validated IBAN object, or `null` if the input is in some way invalid.
  * @see Iban.invoke
  */
@@ -375,12 +365,7 @@ public fun String.toIbanOrNull(): Iban? =
     // Must stay ofValidated, not Iban(...): see the comment on toIban above.
     if (Iban.validate(this) == null) Iban.ofValidated(Iban.toPlain(this)) else null
 
-/**
- * Returns whether the given string is a valid IBAN.
- *
- * The receiver is [String] rather than [CharSequence] by the same deliberate choice as [toIban],
- * documented there.
- */
+/** Returns whether the given string is a valid IBAN. */
 public fun String.isValidIban(): Boolean = Iban.validate(this) == null
 
 /** The number of characters between the grouping spaces [Iban.addSpaces] emits. */

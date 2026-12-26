@@ -158,12 +158,9 @@ val isSepa = Iban(candidate).isSepa // true
 // You can query whether an IBAN is in the SWIFT Registry
 val isRegistered = Iban(candidate).isInSwiftRegistry // true
 
-// Modulo97 API methods take CharSequence, not just String.
-val builder = StringBuilder("LU000019400644750000")
-val checkDigits = Modulo97.calculateCheckDigits(builder) // 28
-
 // Modulo97 API can calculate check digits, also for non-iban inputs.
 // It does assume/require that the check digits are on indices 2 and 3.
+val checkDigits = Modulo97.calculateCheckDigits("LU000019400644750000") // 28
 val gbDigits = Modulo97.calculateCheckDigits("GB", "NWBK60161331926819") // 29
 val xxDigits = Modulo97.calculateCheckDigits("XX", "X") // 72
 
@@ -191,11 +188,11 @@ For those callers there is `Iban.parse(input)`, a named alias that parses identi
 `Iban.compose(...)` is `@JvmStatic` for the same reason. Kotlin callers should keep using
 `Iban(input)`.
 
-`Iban(...)`, `Iban.parse(...)`, `Iban.compose(...)`, `Modulo97` and `CountryCodes` all take
-`CharSequence`, while `toIban()`, `toIbanOrNull()` and `isValidIban()` are extensions on `String`.
-So if you hold something else — a `StringBuilder`, an Android `Editable` — `Iban(input)` and
-`Iban.parse(input)` take it as-is, and the exception-free pair needs a conversion first
-(`builder.toString().toIbanOrNull()`). `String.toIban()`'s KDoc has the reasoning behind the split.
+The whole API takes `String`. On the JVM and Android there are also `CharSequence` overloads of
+`Iban(...)`, `Iban.parse(...)`, `Iban.compose(...)`, `Modulo97` and `CountryCodes`, for a
+`StringBuilder` or an Android `Editable`. They are extension functions, so import them, for example
+with `import nl.bijdorpstudio.kiban.invoke` for `Iban(builder)`. Everywhere else, and for
+`toIban()`, `toIbanOrNull()` and `isValidIban()`, convert with `toString()` first.
 
 Migrating from `java-iban`, from kiban 0.3.0 and earlier, or from the `Result`-returning 0.4.0 API?
 See [MIGRATION.md](MIGRATION.md).

@@ -47,6 +47,12 @@
 * `Iban.SHORTEST_POSSIBLE_IBAN_LENGTH` is now `internal` (#205). It was the parser's lower bound
   rather than a fact about real IBANs — measure against `CountryCodes.shortestIbanLength` instead.
 
+* The API takes `String` instead of `CharSequence` (#275): `Iban(...)`, `Iban.parse`, `Iban.compose`,
+  `Modulo97` and `CountryCodes`. Swift export rejects a Swift `String` for a `CharSequence` parameter.
+  Code passing a `String` only needs recompiling. On the JVM and Android, Kotlin code passing another
+  `CharSequence` imports the new extension overload, such as `nl.bijdorpstudio.kiban.invoke`;
+  elsewhere, and from Java, add `toString()`.
+
 **Fixes**
 
 * `Iban.compose` now reports a malformed country code as `Malformed(INVALID_STRUCTURE)` (#146).
@@ -97,9 +103,9 @@
   UTC, which is contract rather than an implementation detail (#144). The case for freezing `Instant`
   into the 1.0 API is in [docs/instant-api-stability.md](docs/instant-api-stability.md).
 
-* `toIban()`, `toIbanOrNull()` and `isValidIban()` keep their `String` receivers while `Iban(...)`,
-  `Modulo97` and `CountryCodes` keep taking `CharSequence` (#143). No API change; a caller holding a
-  `StringBuilder` or an `Editable` passes it to `Iban(input)`. Reasoning in the KDoc and README.
+* `toIban()`, `toIbanOrNull()` and `isValidIban()` keep their `String` receivers, with no
+  `CharSequence` counterpart (#143). No API change; a caller holding a `StringBuilder` or an
+  `Editable` converts it first. Reasoning in [docs/api-design-notes.md](docs/api-design-notes.md).
 
 * The JVM-only `typealias IBAN = Iban` stays for 1.0, scoped to `jvmMain` (#149). Common code and
   every non-JVM target see only `Iban`, which is what new code should write; the alias exists for

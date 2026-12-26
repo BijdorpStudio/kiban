@@ -7,26 +7,29 @@ description and, where a choice is not obvious from the signature, a one-line po
 [VERSIONING.md](../VERSIONING.md) is the policy this all has to live inside; this page is the
 reasoning behind individual decisions.
 
-## `String` receivers on the extension functions
+## `String` in common code, `CharSequence` on the JVM and Android
 
-`String.toIban()`, `String.toIbanOrNull()` and `String.isValidIban()` take a `String` receiver,
-while `Iban.invoke`, `Iban.parse`, `Iban.compose`, `Modulo97` and `CountryCodes` all accept any
-`CharSequence`. The asymmetry is the decision, not an oversight.
+Every function in `commonMain` that takes text takes a `String`. Until #275, `Iban.invoke`,
+`Iban.parse`, `Iban.compose`, `Modulo97` and `CountryCodes` took any `CharSequence`. That type does
+not survive the trip to Swift:
 
-* The three extensions are the Kotlin-idiomatic sugar, and Kotlin's own conversion extensions —
-  `toInt()`, `toLong()`, `toBoolean()` — are declared on `String` too. Reading
-  `"NL91ABNA0417164300".toIban()` as a peer of `"42".toInt()` is the whole point of their
-  existence.
-* A `String` receiver exports as an `NSString *` parameter of the generated `IbanKt` facade, so
-  `IbanKt.toIban(_:)` stays type-checked at the Swift call site. A `CharSequence` receiver has no
-  Objective-C counterpart and erases to an untyped `id`, which moves the mistake of passing the
-  wrong thing from compile time to a runtime cast failure.
+* Swift export turns it into a protocol only Kotlin objects implement, so passing a Swift `String`
+  does not compile.
+* The Objective-C exporter erases it to an untyped `id`, which moves the mistake of passing the wrong
+  thing from compile time to a runtime cast failure.
 
-Callers holding something else — a `StringBuilder`, an Android `Editable`, a slice of a larger
-buffer — are not shut out: `Iban.invoke` and `Iban.parse` take a `CharSequence` directly and parse
-identically. The exception-free pair has no `CharSequence` counterpart, so
-`builder.toString().toIbanOrNull()` is the way there — one copy of an input that validation
-materializes into a `String` internally regardless.
+`CharSequence` is useful where such types are common: `StringBuilder` on the JVM, `Editable` on
+Android. Those two targets share the `jvmAndAndroidMain` source set, which has an extension overload
+of each function that forwards `input.toString()`. Being extensions, they have a cost:
+
+* Kotlin callers import them. `Iban(builder)` needs `import nl.bijdorpstudio.kiban.invoke`; without
+  it, the compiler reports a type mismatch.
+* Java sees static methods on a `CharSequences` class taking the companion as first argument, so
+  `Iban.parse(builder.toString())` is the better call there.
+
+`String.toIban()`, `String.toIbanOrNull()` and `String.isValidIban()` have no `CharSequence`
+counterpart. They are the Kotlin-idiomatic sugar, and Kotlin's own conversion extensions — `toInt()`,
+`toLong()`, `toBoolean()` — are declared on `String` too.
 
 ## `Iban(input)` and `Iban.parse(input)`
 
