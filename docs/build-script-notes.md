@@ -135,6 +135,19 @@ The checker is off for tests, where an assertion on a thrown exception ignores t
 The marker does not show up in the API dumps, so `checkKotlinAbi` will not notice if this setting is
 removed.
 
+## The `export { swift { } }` block
+
+It publishes the name and root package kiban should have in Swift, for Kotlin Multiplatform apps that
+use Swift export themselves (#276). Such an app gets `import Kiban`, `Iban` and `"…".toIban()`. Without
+the block, the module is `NlBijdorpstudioKibanKiban` and every type needs its full package.
+
+* The values end up in `kiban-<version>-swift-export-metadata.json`, a variant of the root module that
+  only Swift export asks for. Plain Java and Android consumers were checked to resolve as before.
+* Treat both values as frozen: changing either breaks the Swift code of every app that uses them.
+  `checkKotlinAbi` does not cover them.
+* The DSL is still experimental in Kotlin 2.5, hence the opt-in. An app can override both values.
+* It does not make kiban publish a Swift package of its own; that is #277.
+
 ## `testballoon`
 
 Test-only. Since 1.1.0 one artifact set adapts to the Kotlin compiler in use, instead of 1.0.x's
