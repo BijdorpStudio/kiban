@@ -121,18 +121,6 @@ val IbanTest by testSuite {
         assertThat(INVALID_IBAN.isValidIban()).isFalse()
     }
 
-    test("Invoke should accept a CharSequence that is not a String") {
-        val builder: CharSequence = StringBuilder(VALID_IBAN)
-
-        assertThat(Iban(builder).plain).isEqualTo(VALID_IBAN)
-    }
-
-    test("Invoke should treat a CharSequence exactly as the String extension does") {
-        val builder: CharSequence = StringBuilder("NL03 ABNA 0143 2674 69")
-
-        assertThat(Iban(builder)).isEqualTo(builder.toString().toIban())
-    }
-
     for (input in rejectionKindInputs + VALID_IBAN) {
         test("isValidIban and toIbanOrNull should agree with invoke for '$input'") {
             val expectedSuccess = runCatching { Iban(input) }.isSuccess

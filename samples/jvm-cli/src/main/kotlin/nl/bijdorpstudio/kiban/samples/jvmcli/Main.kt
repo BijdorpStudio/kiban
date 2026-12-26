@@ -4,6 +4,7 @@ import nl.bijdorpstudio.kiban.CountryCodes
 import nl.bijdorpstudio.kiban.Iban
 import nl.bijdorpstudio.kiban.IbanParseException
 import nl.bijdorpstudio.kiban.Modulo97
+import nl.bijdorpstudio.kiban.calculateCheckDigits
 import nl.bijdorpstudio.kiban.isValidIban
 import nl.bijdorpstudio.kiban.toIban
 import nl.bijdorpstudio.kiban.toIbanOrNull
@@ -73,7 +74,7 @@ fun main() {
     val isRegistered = Iban(candidate).isInSwiftRegistry // true
     println("isInSwiftRegistry: $isRegistered")
 
-    // Modulo97 API methods take CharSequence, not just String.
+    // On the JVM and Android, importing the extension overload accepts any CharSequence.
     val builder = StringBuilder("LU000019400644750000")
     val checkDigits = Modulo97.calculateCheckDigits(builder) // 28
     println("calculateCheckDigits(StringBuilder): $checkDigits")

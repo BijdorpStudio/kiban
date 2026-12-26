@@ -2,8 +2,7 @@
 
 > **Current answer (Kotlin 2.5.0, 2026-12-26).** Both paths now give Swift typed errors. The
 > Objective-C framework stays kiban's published Swift artifact. Swift Export works, reads better and
-> no longer needs kiban's sources, but it is Beta, needs recent OS versions and rejects a Swift
-> `String` for every `CharSequence` parameter. See the
+> no longer needs kiban's sources, but it is Beta and needs recent OS versions. See the
 > [Kotlin 2.5 follow-up](#kotlin-25-follow-up-swift-export-works-2026-12-26). The sections before it
 > are the original review and its earlier follow-ups, kept as they were written.
 
@@ -261,7 +260,10 @@ error: argument type 'String' does not conform to expected type 'kotlin.CharSequ
 
 That makes `Iban.parse`, `Iban.compose`, the `CountryCodes` lookups and `Modulo97` impractical to call
 from Swift. Parsing has `toIban()` instead; the others have no alternative. The Objective-C framework
-does not have this problem. #275 tracks the decision.
+does not have this problem.
+
+Fixed after this run: #275 made these parameters `String` and moved the `CharSequence` overloads to
+the JVM and Android.
 
 ### Limits of the generated package
 

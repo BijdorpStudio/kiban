@@ -131,8 +131,8 @@ public object CountryCodes {
      * @return the IBAN length for the given country, or `null` if the input is not a known,
      *   two-character country code.
      */
-    public fun ibanLength(countryCode: CharSequence): Int? {
-        val index = indexOf(countryCode.toString())
+    public fun ibanLength(countryCode: String): Int? {
+        val index = indexOf(countryCode)
         if (index > -1) {
             return COUNTRY_IBAN_LENGTHS[index] and REMOVE_METADATA_MASK
         }
@@ -146,8 +146,7 @@ public object CountryCodes {
      * @return `true` if the country participates in SEPA, `false` if not or if the country code is
      *   unknown.
      */
-    public fun isSepaCountry(countryCode: CharSequence): Boolean =
-        isSepaCountryAt(indexOf(countryCode.toString()))
+    public fun isSepaCountry(countryCode: String): Boolean = isSepaCountryAt(indexOf(countryCode))
 
     /**
      * Returns whether the country at the given reference data index is in SEPA.
@@ -165,8 +164,8 @@ public object CountryCodes {
      * @return `true` if the data for that country is from the SWIFT IBAN Registry, `false` if not
      *   or if the country code is unknown.
      */
-    public fun isInSwiftRegistry(countryCode: CharSequence): Boolean =
-        isInSwiftRegistryAt(indexOf(countryCode.toString()))
+    public fun isInSwiftRegistry(countryCode: String): Boolean =
+        isInSwiftRegistryAt(indexOf(countryCode))
 
     /**
      * Returns whether the country at the given reference data index comes from the SWIFT IBAN
@@ -194,8 +193,8 @@ public object CountryCodes {
      * @return `true` if `countryCode` is a two-character, upper case code present in
      *   [knownCountryCodes].
      */
-    public fun isKnownCountryCode(countryCode: CharSequence): Boolean {
-        return countryCode.length == 2 && indexOf(countryCode.toString()) >= 0
+    public fun isKnownCountryCode(countryCode: String): Boolean {
+        return countryCode.length == 2 && indexOf(countryCode) >= 0
     }
 
     /**

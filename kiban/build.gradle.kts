@@ -1,6 +1,7 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import com.vanniktech.maven.publish.SourcesJar
+import org.jetbrains.dokka.gradle.engine.parameters.KotlinPlatform
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
 import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
@@ -46,6 +47,12 @@ dokka {
         version.set(project.version.toString())
         olderVersionsDir.set(previousDocVersionsDir)
     }
+    // Dokka analyses a source set shared by two targets as common code, where '@JvmName' and
+    // '@Throws' do not resolve.
+    dokkaSourceSets
+        .matching { it.name == "jvmAndAndroidMain" }
+        .configureEach { analysisPlatform = KotlinPlatform.JVM }
+
     dokkaSourceSets.configureEach {
         sourceLink {
             localDirectory.set(rootDir)
@@ -109,7 +116,18 @@ kotlin {
     js { nodejs() }
     wasmJs { nodejs() }
 
+    // Called explicitly because the 'dependsOn' edges below would otherwise switch it off.
+    applyDefaultHierarchyTemplate()
+
     sourceSets {
+        // The CharSequence overloads; see docs/build-script-notes.md.
+        val jvmAndAndroidMain = create("jvmAndAndroidMain") { dependsOn(commonMain.get()) }
+        jvmMain { dependsOn(jvmAndAndroidMain) }
+        androidMain { dependsOn(jvmAndAndroidMain) }
+        val jvmAndAndroidTest = create("jvmAndAndroidTest") { dependsOn(commonTest.get()) }
+        jvmTest { dependsOn(jvmAndAndroidTest) }
+        named("androidHostTest") { dependsOn(jvmAndAndroidTest) }
+
         commonTest.dependencies {
             implementation(libs.assertk)
             implementation(libs.testballoon.framework.core)

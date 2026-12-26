@@ -32,9 +32,9 @@ final class nl.bijdorpstudio.kiban/Iban : kotlin/Comparable<nl.bijdorpstudio.kib
     final fun toString(): kotlin/String // nl.bijdorpstudio.kiban/Iban.toString|toString(){}[0]
 
     final object Companion { // nl.bijdorpstudio.kiban/Iban.Companion|null[0]
-        final fun compose(kotlin/CharSequence, kotlin/CharSequence): nl.bijdorpstudio.kiban/Iban // nl.bijdorpstudio.kiban/Iban.Companion.compose|compose(kotlin.CharSequence;kotlin.CharSequence){}[0]
-        final fun invoke(kotlin/CharSequence): nl.bijdorpstudio.kiban/Iban // nl.bijdorpstudio.kiban/Iban.Companion.invoke|invoke(kotlin.CharSequence){}[0]
-        final fun parse(kotlin/CharSequence): nl.bijdorpstudio.kiban/Iban // nl.bijdorpstudio.kiban/Iban.Companion.parse|parse(kotlin.CharSequence){}[0]
+        final fun compose(kotlin/String, kotlin/String): nl.bijdorpstudio.kiban/Iban // nl.bijdorpstudio.kiban/Iban.Companion.compose|compose(kotlin.String;kotlin.String){}[0]
+        final fun invoke(kotlin/String): nl.bijdorpstudio.kiban/Iban // nl.bijdorpstudio.kiban/Iban.Companion.invoke|invoke(kotlin.String){}[0]
+        final fun parse(kotlin/String): nl.bijdorpstudio.kiban/Iban // nl.bijdorpstudio.kiban/Iban.Companion.parse|parse(kotlin.String){}[0]
     }
 }
 
@@ -132,17 +132,17 @@ final object nl.bijdorpstudio.kiban/CountryCodes { // nl.bijdorpstudio.kiban/Cou
     final val shortestIbanLength // nl.bijdorpstudio.kiban/CountryCodes.shortestIbanLength|{}shortestIbanLength[0]
         final fun <get-shortestIbanLength>(): kotlin/Int // nl.bijdorpstudio.kiban/CountryCodes.shortestIbanLength.<get-shortestIbanLength>|<get-shortestIbanLength>(){}[0]
 
-    final fun ibanLength(kotlin/CharSequence): kotlin/Int? // nl.bijdorpstudio.kiban/CountryCodes.ibanLength|ibanLength(kotlin.CharSequence){}[0]
-    final fun isInSwiftRegistry(kotlin/CharSequence): kotlin/Boolean // nl.bijdorpstudio.kiban/CountryCodes.isInSwiftRegistry|isInSwiftRegistry(kotlin.CharSequence){}[0]
-    final fun isKnownCountryCode(kotlin/CharSequence): kotlin/Boolean // nl.bijdorpstudio.kiban/CountryCodes.isKnownCountryCode|isKnownCountryCode(kotlin.CharSequence){}[0]
-    final fun isSepaCountry(kotlin/CharSequence): kotlin/Boolean // nl.bijdorpstudio.kiban/CountryCodes.isSepaCountry|isSepaCountry(kotlin.CharSequence){}[0]
+    final fun ibanLength(kotlin/String): kotlin/Int? // nl.bijdorpstudio.kiban/CountryCodes.ibanLength|ibanLength(kotlin.String){}[0]
+    final fun isInSwiftRegistry(kotlin/String): kotlin/Boolean // nl.bijdorpstudio.kiban/CountryCodes.isInSwiftRegistry|isInSwiftRegistry(kotlin.String){}[0]
+    final fun isKnownCountryCode(kotlin/String): kotlin/Boolean // nl.bijdorpstudio.kiban/CountryCodes.isKnownCountryCode|isKnownCountryCode(kotlin.String){}[0]
+    final fun isSepaCountry(kotlin/String): kotlin/Boolean // nl.bijdorpstudio.kiban/CountryCodes.isSepaCountry|isSepaCountry(kotlin.String){}[0]
 }
 
 final object nl.bijdorpstudio.kiban/Modulo97 { // nl.bijdorpstudio.kiban/Modulo97|null[0]
-    final fun calculateCheckDigits(kotlin/CharSequence): kotlin/Int // nl.bijdorpstudio.kiban/Modulo97.calculateCheckDigits|calculateCheckDigits(kotlin.CharSequence){}[0]
-    final fun calculateCheckDigits(kotlin/CharSequence, kotlin/CharSequence): kotlin/Int // nl.bijdorpstudio.kiban/Modulo97.calculateCheckDigits|calculateCheckDigits(kotlin.CharSequence;kotlin.CharSequence){}[0]
-    final fun checksum(kotlin/CharSequence): kotlin/Int // nl.bijdorpstudio.kiban/Modulo97.checksum|checksum(kotlin.CharSequence){}[0]
-    final fun verifyCheckDigits(kotlin/CharSequence): kotlin/Boolean // nl.bijdorpstudio.kiban/Modulo97.verifyCheckDigits|verifyCheckDigits(kotlin.CharSequence){}[0]
+    final fun calculateCheckDigits(kotlin/String): kotlin/Int // nl.bijdorpstudio.kiban/Modulo97.calculateCheckDigits|calculateCheckDigits(kotlin.String){}[0]
+    final fun calculateCheckDigits(kotlin/String, kotlin/String): kotlin/Int // nl.bijdorpstudio.kiban/Modulo97.calculateCheckDigits|calculateCheckDigits(kotlin.String;kotlin.String){}[0]
+    final fun checksum(kotlin/String): kotlin/Int // nl.bijdorpstudio.kiban/Modulo97.checksum|checksum(kotlin.String){}[0]
+    final fun verifyCheckDigits(kotlin/String): kotlin/Boolean // nl.bijdorpstudio.kiban/Modulo97.verifyCheckDigits|verifyCheckDigits(kotlin.String){}[0]
 }
 
 final fun (kotlin/String).nl.bijdorpstudio.kiban/isValidIban(): kotlin/Boolean // nl.bijdorpstudio.kiban/isValidIban|isValidIban@kotlin.String(){}[0]

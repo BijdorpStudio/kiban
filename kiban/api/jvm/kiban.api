@@ -1,3 +1,17 @@
+public final class nl/bijdorpstudio/kiban/CharSequences {
+	public static final fun calculateCheckDigits (Lnl/bijdorpstudio/kiban/Modulo97;Ljava/lang/CharSequence;)I
+	public static final fun calculateCheckDigits (Lnl/bijdorpstudio/kiban/Modulo97;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)I
+	public static final fun checksum (Lnl/bijdorpstudio/kiban/Modulo97;Ljava/lang/CharSequence;)I
+	public static final fun compose (Lnl/bijdorpstudio/kiban/Iban$Companion;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
+	public static final fun ibanLength (Lnl/bijdorpstudio/kiban/CountryCodes;Ljava/lang/CharSequence;)Ljava/lang/Integer;
+	public static final fun invoke (Lnl/bijdorpstudio/kiban/Iban$Companion;Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
+	public static final fun isInSwiftRegistry (Lnl/bijdorpstudio/kiban/CountryCodes;Ljava/lang/CharSequence;)Z
+	public static final fun isKnownCountryCode (Lnl/bijdorpstudio/kiban/CountryCodes;Ljava/lang/CharSequence;)Z
+	public static final fun isSepaCountry (Lnl/bijdorpstudio/kiban/CountryCodes;Ljava/lang/CharSequence;)Z
+	public static final fun parse (Lnl/bijdorpstudio/kiban/Iban$Companion;Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
+	public static final fun verifyCheckDigits (Lnl/bijdorpstudio/kiban/Modulo97;Ljava/lang/CharSequence;)Z
+}
+
 public final class nl/bijdorpstudio/kiban/CountryCodes {
 	public static final field INSTANCE Lnl/bijdorpstudio/kiban/CountryCodes;
 	public static final field LAST_UPDATE_REVISION Ljava/lang/String;
@@ -5,17 +19,17 @@ public final class nl/bijdorpstudio/kiban/CountryCodes {
 	public final fun getLastUpdateDate ()Lkotlin/time/Instant;
 	public final fun getLongestIbanLength ()I
 	public final fun getShortestIbanLength ()I
-	public final fun ibanLength (Ljava/lang/CharSequence;)Ljava/lang/Integer;
-	public final fun isInSwiftRegistry (Ljava/lang/CharSequence;)Z
-	public final fun isKnownCountryCode (Ljava/lang/CharSequence;)Z
-	public final fun isSepaCountry (Ljava/lang/CharSequence;)Z
+	public final fun ibanLength (Ljava/lang/String;)Ljava/lang/Integer;
+	public final fun isInSwiftRegistry (Ljava/lang/String;)Z
+	public final fun isKnownCountryCode (Ljava/lang/String;)Z
+	public final fun isSepaCountry (Ljava/lang/String;)Z
 }
 
 public final class nl/bijdorpstudio/kiban/Iban : java/lang/Comparable {
 	public static final field Companion Lnl/bijdorpstudio/kiban/Iban$Companion;
 	public synthetic fun compareTo (Ljava/lang/Object;)I
 	public fun compareTo (Lnl/bijdorpstudio/kiban/Iban;)I
-	public static final fun compose (Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
+	public static final fun compose (Ljava/lang/String;Ljava/lang/String;)Lnl/bijdorpstudio/kiban/Iban;
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBankIdentifier ()Ljava/lang/String;
 	public final fun getBban ()Ljava/lang/String;
@@ -27,14 +41,14 @@ public final class nl/bijdorpstudio/kiban/Iban : java/lang/Comparable {
 	public fun hashCode ()I
 	public final fun isInSwiftRegistry ()Z
 	public final fun isSepa ()Z
-	public static final fun parse (Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
+	public static final fun parse (Ljava/lang/String;)Lnl/bijdorpstudio/kiban/Iban;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class nl/bijdorpstudio/kiban/Iban$Companion {
-	public final fun compose (Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
-	public final fun invoke (Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
-	public final fun parse (Ljava/lang/CharSequence;)Lnl/bijdorpstudio/kiban/Iban;
+	public final fun compose (Ljava/lang/String;Ljava/lang/String;)Lnl/bijdorpstudio/kiban/Iban;
+	public final fun invoke (Ljava/lang/String;)Lnl/bijdorpstudio/kiban/Iban;
+	public final fun parse (Ljava/lang/String;)Lnl/bijdorpstudio/kiban/Iban;
 }
 
 public final class nl/bijdorpstudio/kiban/IbanKt {
@@ -120,9 +134,9 @@ public final class nl/bijdorpstudio/kiban/IbanParseException$WrongLength : nl/bi
 
 public final class nl/bijdorpstudio/kiban/Modulo97 {
 	public static final field INSTANCE Lnl/bijdorpstudio/kiban/Modulo97;
-	public final fun calculateCheckDigits (Ljava/lang/CharSequence;)I
-	public final fun calculateCheckDigits (Ljava/lang/CharSequence;Ljava/lang/CharSequence;)I
-	public final fun checksum (Ljava/lang/CharSequence;)I
-	public final fun verifyCheckDigits (Ljava/lang/CharSequence;)Z
+	public final fun calculateCheckDigits (Ljava/lang/String;)I
+	public final fun calculateCheckDigits (Ljava/lang/String;Ljava/lang/String;)I
+	public final fun checksum (Ljava/lang/String;)I
+	public final fun verifyCheckDigits (Ljava/lang/String;)Z
 }
 

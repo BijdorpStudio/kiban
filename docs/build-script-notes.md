@@ -35,13 +35,21 @@ included, since a klib needs no Xcode. It is set for the host that cannot.
 
 Since Kotlin 2.4.20 the android target gets its own JVM-class dump, `kiban/api/android/kiban.api`,
 alongside the jvm one; 2.4.10 and the standalone plugin before it dumped neither. It is
-byte-identical to the jvm dump and will stay that way while there is no `androidMain` source set:
-both targets compile `commonMain` alone, and `jvmMain` holds only the `IBAN` typealias, which is
-erased and so reaches no dump. The duplication is the tool's, not a choice made here — suppressing
+byte-identical to the jvm dump and will stay that way while there is no `androidMain` source:
+both targets compile `commonMain` and `jvmAndAndroidMain`, and `jvmMain` holds only the `IBAN`
+typealias, which is erased and so reaches no dump. The duplication is the tool's, not a choice made here — suppressing
 it would drop the android surface from validation instead of deduplicating it.
 
 The consequence for anyone running the task: `checkKotlinAbi` needs an Android SDK, because dumping
 that target compiles `androidMain`. See [CLAUDE.md](../CLAUDE.md) for the install.
+
+## The `jvmAndAndroidMain` source set
+
+It holds the `CharSequence` overloads, which exist only on those two targets; see
+[api-design-notes.md](api-design-notes.md). Kotlin's default hierarchy has no group for the pair, so
+the `dependsOn` edges are written out. Declaring any edge by hand switches the default hierarchy off,
+hence the explicit `applyDefaultHierarchyTemplate()`. `jvmAndAndroidTest` runs the overloads' tests on
+both targets.
 
 ## Versioned API docs
 

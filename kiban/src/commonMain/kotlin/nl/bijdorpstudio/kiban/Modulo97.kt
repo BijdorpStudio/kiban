@@ -40,7 +40,7 @@ public object Modulo97 {
      * @see calculateCheckDigits
      * @see verifyCheckDigits
      */
-    public fun checksum(input: CharSequence): Int {
+    public fun checksum(input: String): Int {
         if (!atLeastFiveNonSpaceCharacters(input)) {
             throw IllegalArgumentException(
                 "The input must be non-null and contain at least five non-space characters: $input",
@@ -62,7 +62,7 @@ public object Modulo97 {
      * @throws IllegalArgumentException if the input is shorter than five characters or does not
      *   carry `'0'` at indices 2 and 3.
      */
-    public fun calculateCheckDigits(input: CharSequence): Int {
+    public fun calculateCheckDigits(input: String): Int {
         if (input.length < 5 || input[2] != '0' || input[3] != '0') {
             throw IllegalArgumentException(
                 "The input must be non-null, have a minimum length of five characters, and the characters at indices 2 and 3 must be '0'. Was $input",
@@ -80,7 +80,7 @@ public object Modulo97 {
      * @throws IllegalArgumentException if the country code is not two characters or contains a
      *   space character.
      */
-    public fun calculateCheckDigits(countryCode: CharSequence, bban: CharSequence): Int {
+    public fun calculateCheckDigits(countryCode: String, bban: String): Int {
         if (countryCode.length != 2) {
             throw IllegalArgumentException("Country code should be length 2 but was $countryCode")
         }
@@ -90,7 +90,7 @@ public object Modulo97 {
             )
         }
         val sb = StringBuilder(countryCode).append("00").append(bban)
-        return calculateCheckDigits(sb)
+        return calculateCheckDigits(sb.toString())
     }
 
     /**
@@ -99,7 +99,7 @@ public object Modulo97 {
      * @param input the input to verify, it must meet the criteria defined in [checksum].
      * @return `true` if the input passes checksum verification, `false` otherwise.
      */
-    public fun verifyCheckDigits(input: CharSequence): Boolean = checksum(input) == 1
+    public fun verifyCheckDigits(input: String): Boolean = checksum(input) == 1
 
     /**
      * Folds `src[srcPos..<srcLen)` into the running MOD97 remainder, applying the character to
@@ -115,7 +115,7 @@ public object Modulo97 {
      * @return the remainder after folding in every character of the range.
      * @throws IllegalArgumentException if `src` contains an unsupported character.
      */
-    private fun fold(src: CharSequence, srcPos: Int, srcLen: Int, initial: Int): Int {
+    private fun fold(src: String, srcPos: Int, srcLen: Int, initial: Int): Int {
         var remainder = initial
         for (i in srcPos..<srcLen) {
             val c = src[i]
@@ -152,7 +152,7 @@ public object Modulo97 {
      * Whether the input holds at least five characters that are not a space (ASCII 0x20). Counts
      * rather than filtering into a new string: this runs on every checksum.
      */
-    private fun atLeastFiveNonSpaceCharacters(input: CharSequence): Boolean {
+    private fun atLeastFiveNonSpaceCharacters(input: String): Boolean {
         var seen = 0
         for (i in input.indices) {
             if (input[i] != ' ' && ++seen == 5) {
