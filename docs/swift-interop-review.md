@@ -203,7 +203,7 @@ on `feature/issue-100-strict-throwing-api` via `ios-interop-verify.yml`, buildin
   top-level `IbanKt.toIban(...)` for its throwing-path demo instead of guessing at `Iban(...)`
   syntax.
 
-## 0.6.0 follow-up: a named `parse`, and a probe for the typed-downcast question (#139)
+## 0.7.0 follow-up: a named `parse`, and a probe for the typed-downcast question (#139)
 
 The `Iban.companion.invoke(input:)` shape above is now avoidable. `Iban.parse(input)` is a named
 alias for `Iban(input)` carrying the same `@Throws(IbanParseException::class)` contract, so Swift

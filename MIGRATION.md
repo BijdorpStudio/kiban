@@ -1,15 +1,47 @@
 # Migration guide
 
 Kiban is a port of [`java-iban`](https://github.com/barend/java-iban). This document maps the old API onto the
-current one, for people arriving from `java-iban`, from kiban 0.3.0 or earlier, or from the `Result`-returning
-kiban 0.4.0 API.
+current one, for people arriving from `java-iban` or from an earlier kiban release.
 
 Every break mapped below happened before 1.0, while the API was still being settled: there was no deprecation
-cycle and no compat layer, so the left-hand column is gone rather than deprecated, and each break is a compile
-error rather than a runtime surprise. That is not how removals work from 1.0 onwards — see
+cycle and no compat layer, so the left-hand column is gone rather than deprecated. Almost every break is a compile
+error; the exceptions are listed under [Input that is now rejected](#input-that-is-now-rejected). That is not how removals work from 1.0 onwards — see
 [VERSIONING.md](VERSIONING.md) for the semver contract, the binary compatibility guarantee and the deprecation
 cycle a post-1.0 removal has to run first. Kiban has not reached 1.0 yet, so the remaining 0.x releases can
 still add to this guide.
+
+## Upgrading from kiban 0.6.0 to 0.7.0
+
+0.7.0 needs Kotlin 2.5.0 or newer. The 0.5.0 and 0.6.0 APIs are identical, so this section covers both.
+Recompile everything that uses kiban, including code whose source does not change.
+
+| From | To |
+| --- | --- |
+| `iban.isSEPA` | `iban.isSepa` |
+| `CountryCodes.isSEPACountry(cc)` | `CountryCodes.isSepaCountry(cc)` |
+| `CountryCodes.getLength(cc)` | `CountryCodes.ibanLength(cc)` |
+| `CountryCodes.SHORTEST_IBAN_LENGTH` / `LONGEST_IBAN_LENGTH` | `CountryCodes.shortestIbanLength` / `longestIbanLength` |
+| `CountryCodes.lastUpdateRevision` | `CountryCodes.LAST_UPDATE_REVISION` |
+| `Iban.SHORTEST_POSSIBLE_IBAN` | no replacement — use `CountryCodes.shortestIbanLength`, the shortest IBAN that exists |
+| `Kind.EMPTY`, `Kind.TOO_SHORT`, `Kind.NON_NUMERIC_CHECK_DIGITS` | `Kind.Empty`, `Kind.TooShort`, `Kind.NonNumericCheckDigits` |
+| `Kind.INVALID_CHARACTER`, `Kind.INVALID_BOUNDARY_CHARACTER`, `Kind.INVALID_STRUCTURE` | `is Kind.InvalidCharacter`, `is Kind.InvalidBoundaryCharacter`, `is Kind.InvalidStructure` |
+| exhaustive `when` over `Malformed.kind` | add a branch for `Kind.NonUpperCaseCountryCode` |
+| `kind.name`, `Kind.entries`, `Kind.valueOf(s)` | no replacement — match on the type |
+| `IbanParseException.Malformed(...)` and the other constructors | no replacement — parse invalid input to get one |
+| a `CharSequence` argument that is not a `String` | `toString()`, or on the JVM and Android `import nl.bijdorpstudio.kiban.invoke` (or `parse`, `compose`, …) |
+
+### Input that is now rejected
+
+These compile unchanged and behave differently at runtime:
+
+| Input | 0.6.0 | 0.7.0 |
+| --- | --- | --- |
+| Tab, non-breaking space or other non-ASCII-space whitespace inside | accepted | `Malformed` with `Kind.InvalidCharacter` |
+| Non-ASCII digits or letters, such as fullwidth `９` | accepted | `Malformed`; the kind depends on the position |
+| Known country code in the wrong case, such as `nl91…` | `UnknownCountryCode` | `Malformed` with `Kind.NonUpperCaseCountryCode` |
+| Wrong length and an invalid character | `WrongLength` | `Malformed` with `Kind.InvalidCharacter` |
+
+If your input can carry such characters, strip the whitespace and normalize with NFKC before parsing.
 
 ## Upgrading from kiban 0.4.0 to 0.5.0
 
@@ -21,7 +53,7 @@ earlier — there are no replacements to reach for beyond what's listed here.
 
 | From | To |
 | --- | --- |
-| `Iban.parse(s)` | `Iban(s)` — 0.6.0 brings the name back, but it returns `Iban` and throws, it does not return `Result<Iban>` |
+| `Iban.parse(s)` | `Iban(s)` — 0.7.0 brings the name back, but it returns `Iban` and throws, it does not return `Result<Iban>` |
 | `Iban.parse(s).getOrThrow()` | `Iban(s)` |
 | `Iban.parse(s).getOrNull()` | `s.toIbanOrNull()` |
 | `Iban.parse(s).exceptionOrNull()` | `try { Iban(s) } catch (e: IbanParseException) { … }` |
@@ -53,7 +85,7 @@ locally without touching the public API.
 | `IBANFieldsCompat` | never ported |
 
 The `IBAN` alias is JVM-only: it is declared in the library's `jvmMain` source set, so Kotlin code
-compiled for the JVM (or for Android) sees it, while `commonMain` and the non-JVM targets see only
+compiled for the JVM sees it, while `commonMain` and every other target, Android included, see only
 `Iban`. It stays in 1.0 — a typealias is erased at compile time, so it costs nothing to carry —
 but new code should be written against `Iban`.
 
@@ -92,7 +124,7 @@ try {
         is IbanParseException.UnknownCountryCode -> failure.countryCode
         is IbanParseException.WrongLength -> "${failure.actualLength} != ${failure.expectedLength}"
         is IbanParseException.WrongChecksum -> "check digits do not match"
-        is IbanParseException.Malformed -> failure.kind.name
+        is IbanParseException.Malformed -> failure.kind.toString()
     }
 }
 ```
@@ -129,26 +161,26 @@ ground, and `?:` replaces `orElse`.
 | `CountryCodes.getLengthForCountryCode(cc)` → `-1` when unknown | `CountryCodes.ibanLength(cc)` → `Int?`, `null` when unknown |
 | `CountryCodes.LAST_UPDATE_DATE` / `lastUpdateDateString` | `CountryCodes.lastUpdateDate` → `kotlin.time.Instant` |
 | `CountryCodes.LAST_UPDATE_REV` | `CountryCodes.LAST_UPDATE_REVISION` |
-| `CountryCodes.SHORTEST_IBAN_LENGTH` *(kiban 0.5.0)* | `CountryCodes.shortestIbanLength` |
-| `CountryCodes.LONGEST_IBAN_LENGTH` *(kiban 0.5.0)* | `CountryCodes.longestIbanLength` |
-| `CountryCodes.getLength(cc)` *(kiban 0.5.0)* | `CountryCodes.ibanLength(cc)` |
+| `CountryCodes.SHORTEST_IBAN_LENGTH` *(kiban 0.6.0)* | `CountryCodes.shortestIbanLength` |
+| `CountryCodes.LONGEST_IBAN_LENGTH` *(kiban 0.6.0)* | `CountryCodes.longestIbanLength` |
+| `CountryCodes.getLength(cc)` *(kiban 0.6.0)* | `CountryCodes.ibanLength(cc)` |
 | `CountryCodes.isKnownCountryCode(cc)` | unchanged |
 | `CountryCodes.isSEPACountry(cc)` | `CountryCodes.isSepaCountry(cc)` |
 
-The three names marked *(kiban 0.5.0)* were renamed in 0.6.0, together with
+The three names marked *(kiban 0.6.0)* were renamed in 0.7.0, together with
 `Iban.SHORTEST_POSSIBLE_IBAN`. All four named a length without saying so, and the two
 `CountryCodes` lengths additionally surfaced on the JVM as `getSHORTEST_IBAN_LENGTH()` /
 `getLONGEST_IBAN_LENGTH()`.
 
 `Iban.SHORTEST_POSSIBLE_IBAN` has no public replacement. The renamed
-`Iban.SHORTEST_POSSIBLE_IBAN_LENGTH` is `internal` as of 0.6.0, because it is the parser's lower
+`Iban.SHORTEST_POSSIBLE_IBAN_LENGTH` is `internal` as of 0.7.0, because it is the parser's lower
 bound rather than a length any country issues; `CountryCodes.shortestIbanLength` is the shortest
 IBAN that actually exists, and is what to measure against.
 
-The SEPA accessors and `LAST_UPDATE_REVISION` were renamed in 0.6.0 as well. `isSEPA` /
+The SEPA accessors and `LAST_UPDATE_REVISION` were renamed in 0.7.0 as well. `isSEPA` /
 `isSEPACountry` came over from java-iban verbatim and spelled a four-letter acronym in full, which
 Kotlin's conventions reserve for two-letter ones; `lastUpdateRevision` was a `const val` in
-lowerCamel. Code written against kiban 0.5.0 or earlier needs the same mechanical fix as code
+lowerCamel. Code written against kiban 0.6.0 or earlier needs the same mechanical fix as code
 coming from java-iban.
 
 ## Composition

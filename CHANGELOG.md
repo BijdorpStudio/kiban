@@ -1,6 +1,9 @@
 # Version History
 
-## 0.6.0 (unreleased)
+## 0.7.0 (unreleased)
+
+Code written against 0.6.0 needs changes; see
+[MIGRATION.md](MIGRATION.md#upgrading-from-kiban-060-to-070).
 
 **Breaking changes**
 
@@ -8,43 +11,42 @@
   Consumers who cannot move their compiler cannot take this release. The reasons are in
   [VERSIONING.md](VERSIONING.md#consumer-requirements).
 
-* `IbanParseException.Malformed.Kind` is a sealed hierarchy instead of an enum, so three kinds carry
-  typed data (`InvalidCharacter(character, index)`) and `EMPTY` becomes `Kind.Empty` (#148). Rename
-  the references and list the kinds yourself: `entries`, `values()` and `valueOf(String)` are gone.
+* `IbanParseException.Malformed.Kind` is a sealed hierarchy instead of an enum, and three kinds carry
+  typed data, such as `InvalidCharacter(character, index)` (#148, #203). Rename the references
+  (`EMPTY` → `Empty`) and list the kinds yourself: `name`, `entries`, `values()` and `valueOf` are gone.
 
-* The data-carrying `Malformed.Kind` subtypes are plain classes with internal constructors rather
-  than `data class`es (#203). `copy` and `componentN` are gone, so code that built or copied a kind
-  has to stop; reading `character`, `index`, `atStart` and `reason` is unaffected.
+* The constructors of the `IbanParseException` subclasses are `internal` (#138). Code that built one,
+  in a test for example, has to get it by parsing invalid input; reading the properties is unaffected.
 
 * IBAN validation and `Modulo97` are ASCII-only (#136). Input carrying non-ASCII digits or letters
   (`Iban("NL９１ABNA0417164300")` with fullwidth digits) is now rejected rather than parsed.
   Normalize with NFKC before parsing if your input can carry such characters.
 
 * Whitespace leniency in parsing is limited to the ASCII space, 0x20 (#137). Tabs, non-breaking
-  spaces and the rest are now rejected as `Malformed(INVALID_CHARACTER)`, or
-  `INVALID_BOUNDARY_CHARACTER` at the ends; strip them before parsing. Interior spaces still group.
+  spaces and the rest are now rejected as `Kind.InvalidCharacter`, or
+  `Kind.InvalidBoundaryCharacter` at the ends; strip them before parsing. Interior spaces still group.
 
 * A wrong-length input that also carries a character outside the IBAN character set is reported as
-  `Malformed(INVALID_CHARACTER)` rather than `WrongLength` (#137). Such input was already rejected;
+  `Kind.InvalidCharacter` rather than `WrongLength` (#137). Such input was already rejected;
   only the diagnosis changes, and it now agrees with the correct-length path.
 
 * A known country code written in the wrong case is reported as
-  `Malformed(NON_UPPER_CASE_COUNTRY_CODE)` instead of `UnknownCountryCode` (#136). The kind is new,
+  `Kind.NonUpperCaseCountryCode` instead of `UnknownCountryCode` (#136). The kind is new,
   so add a branch to any exhaustive `when` over `Malformed.kind`; such input was already rejected.
 
 * `CountryCodes.knownCountryCodes` is typed `List<String>` instead of `Collection<String>`, and is
   an immutable copy rather than a view over the library's own data (#140). Narrowing the type is
   binary-breaking on the JVM, so rebuild; Kotlin source holding it as a `Collection` still compiles.
 
-* Length and lookup names were settled before the API freeze (#141): `Iban.SHORTEST_POSSIBLE_IBAN` →
-  `SHORTEST_POSSIBLE_IBAN_LENGTH`, `CountryCodes.SHORTEST_IBAN_LENGTH` / `LONGEST_IBAN_LENGTH` →
-  `shortestIbanLength` / `longestIbanLength`, and `getLength(cc)` → `ibanLength(cc)`. Rename.
+* Length and lookup names were settled before the API freeze (#141): `CountryCodes.SHORTEST_IBAN_LENGTH`
+  / `LONGEST_IBAN_LENGTH` → `shortestIbanLength` / `longestIbanLength`, and `getLength(cc)` →
+  `ibanLength(cc)`. Rename; each is a compile error.
 
 * The last names that disagreed with Kotlin's conventions were settled (#204): `Iban.isSEPA` →
   `isSepa`, `CountryCodes.isSEPACountry(cc)` → `isSepaCountry(cc)`, `lastUpdateRevision` →
   `LAST_UPDATE_REVISION`. Rename; each is a compile error.
 
-* `Iban.SHORTEST_POSSIBLE_IBAN_LENGTH` is now `internal` (#205). It was the parser's lower bound
+* `Iban.SHORTEST_POSSIBLE_IBAN` is no longer public (#141, #205). It was the parser's lower bound
   rather than a fact about real IBANs — measure against `CountryCodes.shortestIbanLength` instead.
 
 * The API takes `String` instead of `CharSequence` (#275): `Iban(...)`, `Iban.parse`, `Iban.compose`,
@@ -55,9 +57,9 @@
 
 **Fixes**
 
-* `Iban.compose` now reports a malformed country code as `Malformed(INVALID_STRUCTURE)` (#146).
-  A country code that was not exactly two characters bypassed validation and surfaced later as an
-  `UnknownCountryCode` assembled out of BBAN characters. Input that composed before still does.
+* `Iban.compose` always reports a country code that is not exactly two characters as
+  `Kind.InvalidStructure` (#146). With some BBANs, such as one starting with `0`, it was reported as
+  an `UnknownCountryCode` or `WrongLength` instead. Input that was rejected before still is.
 
 **Additions**
 
@@ -68,6 +70,9 @@
 * Ignoring a result from the library, such as `Iban.parse(input)` on a line of its own, is now a
   compiler warning in Kotlin code (#262). To validate, use `input.isValidIban()`; to ignore the
   result on purpose, write `val _ = Iban.parse(input)`. Builds with `-Werror` will fail on it.
+
+* Added `Iban.bban`, the part after the check digits, so an IBAN round-trips through
+  `Iban.compose(iban.countryCode, iban.bban)` (#147).
 
 * Added `Iban.parse(input)`, a named alias for `Iban(input)`, and made it and `Iban.compose(...)`
   `@JvmStatic` (#139). Java and Swift callers can call them on `Iban` directly instead of going
@@ -114,10 +119,6 @@
 * The JVM-only `typealias IBAN = Iban` stays for 1.0, scoped to `jvmMain` (#149). Common code and
   every non-JVM target see only `Iban`, which is what new code should write; the alias exists for
   migrating java-iban callers and is erased at compile time.
-
-* Cleaned up KDoc inherited from java-iban (#108). The `Iban` class description sat after an
-  `@author` tag, which KDoc swallows, so the published docs rendered it as part of the Author field;
-  `@author` and two java-iban `@since` tags are gone with it. Documentation only.
 
 * Fixed the remaining KDoc leftovers and Java-isms in the public API docs (#210): `@property` tags
   Dokka rendered twice, KDoc on a getter rather than its property, `@return` on `val`s, and
@@ -186,22 +187,10 @@
   built-in ABI validation (#182): `apiCheck` and `apiDump` are now `checkKotlinAbi` and
   `updateKotlinAbi`. See [docs/builtin-abi-validation.md](docs/builtin-abi-validation.md).
 
-* Migrated the test suite from `kotlin.test` to TestBalloon (#115), which registers each country as
-  its own test: 78 reported tests became 1,217 with no loss of coverage, so a registry update that
-  breaks one country names it. See [docs/testballoon-evaluation.md](docs/testballoon-evaluation.md).
-
-* The SWIFT registry sync runs unattended (#53): it regenerates, formats and diffs the country data
-  before asking for a revision number, so the runs that find nothing finish silently. A blocked
-  download now reports the manual and `--headed` fallbacks instead of a Playwright stack trace.
-
 * Consolidated the pull-request matrix from 17 jobs to 10, six macOS jobs to two (#220): the five
   tasks that cost seconds once Gradle is configured run in one Linux `checks` job, the four Apple
   test tasks in one macOS job, and `checkKotlinAbi` moved off macOS because a klib needs no Xcode.
   Same tasks, same required `CI` check; the job names on a pull request change.
-
-* CI reports what it verified (#129): per-target test results in each job summary, a roll-up in the
-  `ci` gate job, failing tests annotated on the run, and the `ktfmt` and ABI dump diffs rendered
-  rather than only downloadable. Every added step is non-fatal.
 
 * Closed the remaining direct test-coverage gaps ahead of the 1.0 freeze (#149): the `hashCode`
   contract, the `SHORTEST_POSSIBLE_IBAN_LENGTH` boundary from both sides, the `CountryCodes` length
@@ -259,6 +248,30 @@
 * Every workflow action is pinned to a commit SHA, and no checkout but the registry sync's leaves
   the `GITHUB_TOKEN` in `.git/config` (#222) — including in the `publish` job that holds the signing
   key. See [docs/supply-chain-posture.md](docs/supply-chain-posture.md).
+
+
+## 0.6.0
+
+**Documentation**
+
+* Cleaned up KDoc inherited from java-iban (#108). The `Iban` class description sat after an
+  `@author` tag, which KDoc swallows, so the published docs rendered it as part of the Author field;
+  `@author` and two java-iban `@since` tags are gone with it. Documentation only.
+
+**Infrastructure**
+
+* Migrated the test suite from `kotlin.test` to TestBalloon (#115), which registers each country as
+  its own test: 78 reported tests became 1,217 with no loss of coverage, so a registry update that
+  breaks one country names it. See [docs/testballoon-evaluation.md](docs/testballoon-evaluation.md).
+
+* The SWIFT registry sync runs unattended (#53): it regenerates, formats and diffs the country data
+  before asking for a revision number, so the runs that find nothing finish silently. A blocked
+  download now reports the manual and `--headed` fallbacks instead of a Playwright stack trace.
+
+* CI reports what it verified (#129): per-target test results in each job summary, a roll-up in the
+  `ci` gate job, failing tests annotated on the run, and the `ktfmt` and ABI dump diffs rendered
+  rather than only downloadable. Every added step is non-fatal.
+
 
 ## 0.5.0
 

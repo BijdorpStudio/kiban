@@ -38,7 +38,7 @@ Artifacts are published to Maven Central.
 
 ``` kotlin
 dependencies {
-    implementation("nl.bijdorpstudio.kiban:kiban:0.5.0")
+    implementation("nl.bijdorpstudio.kiban:kiban:0.6.0")
 }
 ```
 
@@ -48,7 +48,7 @@ In a multiplatform project, add it to `commonMain`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("nl.bijdorpstudio.kiban:kiban:0.5.0")
+            implementation("nl.bijdorpstudio.kiban:kiban:0.6.0")
         }
     }
 }
@@ -197,8 +197,7 @@ with `import nl.bijdorpstudio.kiban.invoke` for `Iban(builder)`. Everywhere else
 If your Kotlin Multiplatform app uses Kotlin's Swift export (Beta), kiban arrives in Swift as
 `import Kiban`, and `"NL91ABNA0417164300".toIban()` works on a Swift `String`.
 
-Migrating from `java-iban`, from kiban 0.3.0 and earlier, or from the `Result`-returning 0.4.0 API?
-See [MIGRATION.md](MIGRATION.md).
+Migrating from `java-iban` or from an earlier kiban release? See [MIGRATION.md](MIGRATION.md).
 
 Every example above is walked through by [`samples/jvm-cli`](samples/jvm-cli), a runnable demo
 of the API; see [`samples/`](samples) for that and a Swift consumer exercising the library
