@@ -194,6 +194,9 @@ The whole API takes `String`. On the JVM and Android there are also `CharSequenc
 with `import nl.bijdorpstudio.kiban.invoke` for `Iban(builder)`. Everywhere else, and for
 `toIban()`, `toIbanOrNull()` and `isValidIban()`, convert with `toString()` first.
 
+If your Kotlin Multiplatform app uses Kotlin's Swift export (Beta), kiban arrives in Swift as
+`import Kiban`, and `"NL91ABNA0417164300".toIban()` works on a Swift `String`.
+
 Migrating from `java-iban`, from kiban 0.3.0 and earlier, or from the `Result`-returning 0.4.0 API?
 See [MIGRATION.md](MIGRATION.md).
 

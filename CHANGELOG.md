@@ -61,6 +61,10 @@
 
 **Additions**
 
+* Kotlin Multiplatform apps that use Swift export get kiban as `import Kiban`, with short type names
+  and `"…".toIban()` as a `String` extension (#276). Before, the module was named
+  `NlBijdorpstudioKibanKiban`. An app that already exports kiban has to update its Swift imports.
+
 * Ignoring a result from the library, such as `Iban.parse(input)` on a line of its own, is now a
   compiler warning in Kotlin code (#262). To validate, use `input.isValidIban()`; to ignore the
   result on purpose, write `val _ = Iban.parse(input)`. Builds with `-Werror` will fail on it.
