@@ -26,7 +26,7 @@ Two consequences worth stating outright, because they are the cases that usually
   `bankIdentifier` returns. That is new behaviour, not a fix, even though the source diff is
   confined to generated data.
 * **Tightening validation is a major.** Rejecting input that a previous release accepted breaks
-  callers who were relying on it, whatever the standard says. This is why the 0.6.0 line spends
+  callers who were relying on it, whatever the standard says. This is why the 0.7.0 line spends
   its breaking-change budget on exactly this class of change (ASCII-only input, whitespace
   leniency narrowed) before the freeze rather than after it.
 
@@ -37,7 +37,7 @@ else:
 
 * `kiban/api/jvm/kiban.api` — the JVM ABI.
 * `kiban/api/android/kiban.api` — the Android ABI. Byte-identical to the JVM dump, and stays so
-  while there is no `androidMain` source set: both targets compile `commonMain` alone. Kotlin dumps
+  while there is no `androidMain` code: both targets compile `commonMain` and `jvmAndAndroidMain`. Kotlin dumps
   the two targets separately as of 2.4.20, so the duplication is the tool's rather than a second
   surface to keep in step by hand — `updateKotlinAbi` writes both.
 * `kiban/api/kiban.klib.api` — the klib ABI, covering every Kotlin/Native, JS and Wasm target.

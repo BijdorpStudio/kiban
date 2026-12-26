@@ -29,7 +29,7 @@ do {
 }
 
 // Kotlin's `Iban(input)` is `operator fun invoke` on the companion, which Swift reads as
-// `Iban.companion.invoke(input:)` — so 0.6.0 adds the named alias `Iban.parse(input)` for callers
+// `Iban.companion.invoke(input:)` — so 0.7.0 adds the named alias `Iban.parse(input)` for callers
 // outside Kotlin (#139).
 do {
     let named = try Iban.companion.parse(input: "NL91 ABNA 0417 1643 00")
