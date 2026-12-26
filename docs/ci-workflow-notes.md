@@ -351,6 +351,12 @@ run could neither publish nor upload SARIF, and the score is a property of `main
 proposed change. The `branch_protection_rule` trigger is there because the Branch-Protection check
 reads settings rather than files, so it can go stale without a commit.
 
+`fail_on_publish_error: true` fails the job when the API rejects a result (#270). The API refuses a
+workflow that breaks its rules, such as a top-level `env`, a write permission at workflow level, or
+a step in this job from an action outside its approved list. By default that is only a warning, so
+an innocent-looking edit here could freeze the badge without anyone noticing. Network errors and
+server outages still only warn. The SARIF upload runs even then, because the file is written first.
+
 ## `.github/actions/setup-build`
 
 The build prelude every Gradle job shares: the `~/.konan` cache, `setup-java` and `setup-gradle`,

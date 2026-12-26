@@ -142,6 +142,9 @@
 
 **Infrastructure**
 
+* The Scorecard job fails when the OpenSSF API rejects its result, instead of leaving the README
+  badge to go stale behind a green run (#270). Findings still reach the Security tab when it does.
+
 * Dropped workarounds that Kotlin 2.5 and TestBalloon 1.2 made unnecessary: the opt-in for the
   `wasmJs` target, now that Kotlin/Wasm is stable (#265), and the TestBalloon declaration in the
   root build script (#267). The published API is unchanged.

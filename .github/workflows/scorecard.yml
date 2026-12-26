@@ -51,11 +51,16 @@ jobs:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
+          # Otherwise a rejected result only warns, and the README badge goes stale behind a green
+          # run. An outage of the Scorecard API still only warns.
+          fail_on_publish_error: true
 
       # Code scanning is where the findings become actionable: each check that scores below its
       # maximum arrives as an alert with the reason and the remediation, instead of a number in a
-      # log nobody opens.
+      # log nobody opens. The file is written before publishing, so a rejected result still has
+      # findings to upload; 'hashFiles' skips the step when the analysis itself never got that far.
       - name: Upload result to the Security tab
+        if: always() && hashFiles('results.sarif') != ''
         uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           sarif_file: results.sarif
