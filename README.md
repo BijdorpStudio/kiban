@@ -38,7 +38,7 @@ Artifacts are published to Maven Central.
 
 ``` kotlin
 dependencies {
-    implementation("nl.bijdorpstudio.kiban:kiban:0.6.0")
+    implementation("nl.bijdorpstudio.kiban:kiban:0.7.0")
 }
 ```
 
@@ -48,7 +48,7 @@ In a multiplatform project, add it to `commonMain`:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("nl.bijdorpstudio.kiban:kiban:0.6.0")
+            implementation("nl.bijdorpstudio.kiban:kiban:0.7.0")
         }
     }
 }
