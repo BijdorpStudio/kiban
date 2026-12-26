@@ -79,8 +79,8 @@ Pinning also fixed a live failure, and this is the one argument against major-ta
 reading the file does not give you: `scorecard.yml` referenced `ossf/scorecard-action@v2`, and that
 repository publishes no floating `v2` tag — only `v2.x.y`. All 30 runs since the workflow landed in
 August failed, every one of them in "Set up job" before a step executed, which is where an
-unresolvable `uses:` reference fails. So the workflow has never produced a score; the badge and the
-Security tab have been empty rather than stale. The pin is `v2.5.0`'s commit.
+unresolvable `uses:` reference fails. So until the pin the workflow had never produced a score; the
+badge and the Security tab were empty rather than stale.
 
 **`persist-credentials: false` on every `actions/checkout` but one.** Without it `actions/checkout`
 leaves the `GITHUB_TOKEN` in `.git/config`, where every later step in the job can read it — in this
