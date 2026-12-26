@@ -1,6 +1,6 @@
 # Version History
 
-## 0.7.0 (unreleased)
+## 0.7.0
 
 Code written against 0.6.0 needs changes; see
 [MIGRATION.md](MIGRATION.md#upgrading-from-kiban-060-to-070).
