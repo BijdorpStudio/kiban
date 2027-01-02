@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>nl.bijdorpstudio.kiban</title>
+    <link href="../../images/logo-icon.svg" rel="icon" type="image/svg">
+        <script>var pathToRoot = "../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="../../scripts/sourceset_dependencies.js" async="async"></script>
+<link href="../../styles/style.css" rel="Stylesheet">
+<link href="../../styles/main.css" rel="Stylesheet">
+<link href="../../styles/prism.css" rel="Stylesheet">
+<link href="../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../scripts/navigation-loader.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/platform-content-handler.js" async="async"></script>
+<script type="text/javascript" src="../../scripts/main.js" defer="defer"></script>
+<script type="text/javascript" src="../../scripts/prism.js" async="async"></script>
+<script type="text/javascript" src="../../ui-kit/ui-kit.min.js" defer="defer"></script>
+<link href="../../styles/multimodule.css" rel="Stylesheet">
+</head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+            <a class="library-name--link" href="../../index.html" tabindex="1">
+                    kiban
+            </a>
+        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle"
+                type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+<dokka-template-command data="{&quot;@class&quot;:&quot;org.jetbrains.dokka.base.templating.ReplaceVersionsCommand&quot;,&quot;location&quot;:&quot;kiban/nl.bijdorpstudio.kiban/index.html&quot;}">0.7.0</dokka-template-command>        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector common-like" data-active="" aria-pressed="true"
+                        data-filter=":kiban/commonMain">common</button>
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":kiban/jvmAndAndroidMain">jvmAndAndroid</button>
+                <button class="platform-tag platform-selector jvm-like" data-active="" aria-pressed="true"
+                        data-filter=":kiban/jvmMain">jvm</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox"
+                        data-role="dropdown-toggle"
+                        aria-controls="platform-tags-listbox"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-label="Toggle source sets"
+                ></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option common-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kiban/commonMain"
+                                       data-filter=":kiban/commonMain"/>
+                                <span class="checkbox--icon"></span>
+                                common
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kiban/jvmAndAndroidMain"
+                                       data-filter=":kiban/jvmAndAndroidMain"/>
+                                <span class="checkbox--icon"></span>
+                                jvmAndAndroid
+                            </label>
+                        </li>
+                        <li role="option" class="dropdown--option platform-selector-option jvm-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":kiban/jvmMain"
+                                       data-filter=":kiban/jvmMain"/>
+                                <span class="checkbox--icon"></span>
+                                jvm
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button"
+                    type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config='{"defaultSize": 280, "minSize": 200, "maxSize": 400}'>
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list"
+                    data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    kiban
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="package" id="content" pageIds="kiban::nl.bijdorpstudio.kiban////PointingToDeclaration//-992151878">
+  <div class="breadcrumbs"><a href="../../index.html">kiban</a><span class="delimiter">/</span><span class="current">nl.bijdorpstudio.kiban</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span><span>Package-level</span></span> <span><span>declarations</span></span></h1>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="TYPE">Types</button><button class="section-tab" data-togglable="FUNCTION,EXTENSION_FUNCTION">Functions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="TYPE">
+        <h2 class="tableheader">Types</h2>
+        <div class="table"><a data-name="1054178439%2FClasslikes%2F-1760126934" anchor-label="CountryCodes" id="1054178439%2FClasslikes%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-country-codes/index.html"><span>Country</span><wbr></wbr><span><span>Codes</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1054178439%2FClasslikes%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-country-codes/index.html">CountryCodes</a></div><div class="brief "><p class="paragraph">The IBAN reference data this library carries: the IBAN length of each known country, its SEPA and SWIFT IBAN Registry membership, and the positions of the bank and branch identifiers inside an IBAN of that country.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="883054225%2FClasslikes%2F895749004" anchor-label="IBAN" id="883054225%2FClasslikes%2F895749004" data-filterable-set=":kiban/jvmMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmMain" data-filterable-set=":kiban/jvmMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-i-b-a-n/index.html"><span><span>IBAN</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="883054225%2FClasslikes%2F895749004"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmMain" data-filterable-set=":kiban/jvmMain" data-active="" data-toggle=":kiban/jvmMain">jvm</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmMain"><div class="symbol monospace"><span class="token keyword">typealias </span><a href="-i-b-a-n/index.html">IBAN</a><span class="token operator"> = </span><a href="-iban/index.html">Iban</a></div><div class="brief "><p class="paragraph">Alias for <a href="-iban/index.html">Iban</a> matching the class name used by the original <code class="lang-kotlin">java-iban</code> library, for callers migrating from it. New code should write <a href="-iban/index.html">Iban</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1274036623%2FClasslikes%2F-1760126934" anchor-label="Iban" id="-1274036623%2FClasslikes%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-iban/index.html"><span><span>Iban</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1274036623%2FClasslikes%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="-iban/index.html">Iban</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-comparable/index.html">Comparable</a><span class="token operator">&lt;</span><a href="-iban/index.html">Iban</a><span class="token operator">&gt; </span></div><div class="brief "><p class="paragraph">An immutable value type representing an International Bank Account Number. Instances of this class have correct check digits and a valid length for their country code. No country-specific validation is performed, other than matching the length of the IBAN to its country code. Unknown country codes are not supported.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="919037685%2FClasslikes%2F-1760126934" anchor-label="IbanParseException" id="919037685%2FClasslikes%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-iban-parse-exception/index.html"><span>Iban</span><wbr></wbr><span>Parse</span><wbr></wbr><span><span>Exception</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="919037685%2FClasslikes%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">sealed </span><span class="token keyword">class </span><a href="-iban-parse-exception/index.html">IbanParseException</a> : <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a></div><div class="brief "><p class="paragraph">Thrown by a failed <a href="-iban/-companion/invoke.html">Iban.invoke</a> (<code class="lang-kotlin">Iban(input)</code>), <a href="-iban/-companion/compose.html">Iban.compose</a> or <a href="to-iban.html">String.toIban</a> to describe why the input was rejected. Extending <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-illegal-argument-exception/index.html">IllegalArgumentException</a> means callers who only care that parsing failed don't need to catch this type specifically.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-50657757%2FClasslikes%2F-1760126934" anchor-label="Modulo97" id="-50657757%2FClasslikes%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="-modulo97/index.html"><span><span>Modulo97</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-50657757%2FClasslikes%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">object </span><a href="-modulo97/index.html">Modulo97</a></div><div class="brief "><p class="paragraph">Calculates the modulo 97 checksum used in IBAN numbers (and some other entities).</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="EXTENSION_FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="-842644019%2FFunctions%2F-96975588" anchor-label="calculateCheckDigits" id="-842644019%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="calculate-check-digits.html"><span>calculate</span><wbr></wbr><span>Check</span><wbr></wbr><span><span>Digits</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-842644019%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-modulo97/index.html">Modulo97</a><span class="token punctuation">.</span><a href="calculate-check-digits.html"><span class="token function">calculateCheckDigits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="symbol monospace"><span class="token keyword">fun </span><a href="-modulo97/index.html">Modulo97</a><span class="token punctuation">.</span><a href="calculate-check-digits.html"><span class="token function">calculateCheckDigits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">countryCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token punctuation">, </span></span><span class="parameter ">bban<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-modulo97/calculate-check-digits.html">Modulo97.calculateCheckDigits</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="863066426%2FFunctions%2F-96975588" anchor-label="checksum" id="863066426%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="checksum.html"><span><span>checksum</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="863066426%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-modulo97/index.html">Modulo97</a><span class="token punctuation">.</span><a href="checksum.html"><span class="token function">checksum</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-modulo97/checksum.html">Modulo97.checksum</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-193299164%2FFunctions%2F-96975588" anchor-label="compose" id="-193299164%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="compose.html"><span><span>compose</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-193299164%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-iban/-companion/index.html">Iban.Companion</a><span class="token punctuation">.</span><a href="compose.html"><span class="token function">compose</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">countryCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a><span class="token punctuation">, </span></span><span class="parameter ">bban<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-iban/index.html">Iban</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-iban/-companion/compose.html">Iban.compose</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1027009675%2FFunctions%2F-96975588" anchor-label="ibanLength" id="-1027009675%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="iban-length.html"><span>iban</span><wbr></wbr><span><span>Length</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1027009675%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-country-codes/index.html">CountryCodes</a><span class="token punctuation">.</span><a href="iban-length.html"><span class="token function">ibanLength</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">countryCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-country-codes/iban-length.html">CountryCodes.ibanLength</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="803323381%2FFunctions%2F-96975588" anchor-label="invoke" id="803323381%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="invoke.html"><span><span>invoke</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="803323381%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">operator </span><span class="token keyword">fun </span><a href="-iban/-companion/index.html">Iban.Companion</a><span class="token punctuation">.</span><a href="invoke.html"><span class="token function">invoke</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-iban/index.html">Iban</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-iban/-companion/invoke.html">Iban.invoke</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-851166550%2FFunctions%2F-96975588" anchor-label="isInSwiftRegistry" id="-851166550%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-in-swift-registry.html"><span>is</span><wbr></wbr><span>In</span><wbr></wbr><span>Swift</span><wbr></wbr><span><span>Registry</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-851166550%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-country-codes/index.html">CountryCodes</a><span class="token punctuation">.</span><a href="is-in-swift-registry.html"><span class="token function">isInSwiftRegistry</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">countryCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-country-codes/is-in-swift-registry.html">CountryCodes.isInSwiftRegistry</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1794285975%2FFunctions%2F-96975588" anchor-label="isKnownCountryCode" id="1794285975%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-known-country-code.html"><span>is</span><wbr></wbr><span>Known</span><wbr></wbr><span>Country</span><wbr></wbr><span><span>Code</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1794285975%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-country-codes/index.html">CountryCodes</a><span class="token punctuation">.</span><a href="is-known-country-code.html"><span class="token function">isKnownCountryCode</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">countryCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-country-codes/is-known-country-code.html">CountryCodes.isKnownCountryCode</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-383837918%2FFunctions%2F-96975588" anchor-label="isSepaCountry" id="-383837918%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-sepa-country.html"><span>is</span><wbr></wbr><span>Sepa</span><wbr></wbr><span><span>Country</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-383837918%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-country-codes/index.html">CountryCodes</a><span class="token punctuation">.</span><a href="is-sepa-country.html"><span class="token function">isSepaCountry</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">countryCode<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-country-codes/is-sepa-country.html">CountryCodes.isSepaCountry</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="181666144%2FFunctions%2F-1760126934" anchor-label="isValidIban" id="181666144%2FFunctions%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="is-valid-iban.html"><span>is</span><wbr></wbr><span>Valid</span><wbr></wbr><span><span>Iban</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="181666144%2FFunctions%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">.</span><a href="is-valid-iban.html"><span class="token function">isValidIban</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">Returns whether the given string is a valid IBAN.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1940704604%2FFunctions%2F-96975588" anchor-label="parse" id="-1940704604%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="parse.html"><span><span>parse</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1940704604%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-iban/-companion/index.html">Iban.Companion</a><span class="token punctuation">.</span><a href="parse.html"><span class="token function">parse</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-iban/index.html">Iban</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-iban/-companion/parse.html">Iban.parse</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-19908813%2FFunctions%2F-1760126934" anchor-label="toIban" id="-19908813%2FFunctions%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-iban.html"><span>to</span><wbr></wbr><span><span>Iban</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-19908813%2FFunctions%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">.</span><a href="to-iban.html"><span class="token function">toIban</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-iban/index.html">Iban</a></div><div class="brief "><p class="paragraph">Parses the given string into an IBAN object and confirms the check digits.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="689385821%2FFunctions%2F-1760126934" anchor-label="toIbanOrNull" id="689385821%2FFunctions%2F-1760126934" data-filterable-set=":kiban/commonMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/commonMain" data-filterable-set=":kiban/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="to-iban-or-null.html"><span>to</span><wbr></wbr><span>Iban</span><wbr></wbr><span>Or</span><wbr></wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="689385821%2FFunctions%2F-1760126934"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/commonMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token punctuation">.</span><a href="to-iban-or-null.html"><span class="token function">toIbanOrNull</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><a href="-iban/index.html">Iban</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Parses the given string into an IBAN object and confirms the check digits, discarding the failure detail.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1979484338%2FFunctions%2F-96975588" anchor-label="verifyCheckDigits" id="1979484338%2FFunctions%2F-96975588" data-filterable-set=":kiban/jvmAndAndroidMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="verify-check-digits.html"><span>verify</span><wbr></wbr><span>Check</span><wbr></wbr><span><span>Digits</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1979484338%2FFunctions%2F-96975588"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":kiban/jvmAndAndroidMain" data-filterable-set=":kiban/jvmAndAndroidMain" data-active="" data-toggle=":kiban/jvmAndAndroidMain">jvmAndAndroid</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":kiban/jvmAndAndroidMain"><div class="symbol monospace"><span class="token keyword">fun </span><a href="-modulo97/index.html">Modulo97</a><span class="token punctuation">.</span><a href="verify-check-digits.html"><span class="token function">verifyCheckDigits</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">input<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></div><div class="brief "><p class="paragraph">The <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-char-sequence/index.html">CharSequence</a> counterpart of <a href="-modulo97/verify-check-digits.html">Modulo97.verifyCheckDigits</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2027 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
